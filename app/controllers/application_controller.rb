@@ -10,4 +10,8 @@ class ApplicationController < ActionController::Base
   def current_member
     current_user.member
   end
+
+  def set_pot
+    @pot = current_member.pots.find(params.expect(:pot_id))
+  end
 end

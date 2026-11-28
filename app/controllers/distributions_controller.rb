@@ -1,6 +1,7 @@
 class DistributionsController < ApplicationController
+  before_action :set_pot
+
   def show
-    @pot = current_member.pots.find(params.expect(:pot_id))
     @distribution = @pot.distributions.find_by!(number: params.expect(:id))
     @dividends = @distribution.dividends
       .includes(:member, :pay_out, :amount)

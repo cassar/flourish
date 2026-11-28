@@ -23,10 +23,6 @@ class ContributionsController < ApplicationController
 
   private
 
-  def set_pot
-    @pot = current_member.pots.find(params.expect(:pot_id))
-  end
-
   def amount_in_cents(amount)
     normalized = amount.delete('$,')
     return unless normalized.match?(AMOUNT_FORMAT)

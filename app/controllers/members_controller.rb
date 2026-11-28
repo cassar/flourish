@@ -1,6 +1,7 @@
 class MembersController < ApplicationController
+  before_action :set_pot
+
   def show
-    @pot = current_member.pots.find(params.expect(:pot_id))
     @membership = @pot.pot_memberships.find_by!(member_id: params.expect(:id))
     @member = @membership.member
     load_activity
