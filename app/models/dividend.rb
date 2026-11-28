@@ -5,7 +5,7 @@ class Dividend < ApplicationRecord
   }
 
   belongs_to :member
-  belongs_to :amount
+  belongs_to :amount, touch: true
 
   has_one :distribution, through: :amount
   has_one :pay_out, dependent: :destroy

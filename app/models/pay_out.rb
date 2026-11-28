@@ -1,5 +1,5 @@
 class PayOut < ApplicationRecord
-  belongs_to :dividend
+  belongs_to :dividend, touch: true
 
   include MonetaryTransaction
 

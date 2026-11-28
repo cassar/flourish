@@ -9,6 +9,8 @@ class Distribution < ApplicationRecord
 
   validates :number, uniqueness: { scope: :pot_id }, presence: true
 
+  broadcasts_refreshes
+
   after_create_commit :log_activity
 
   # Total paid out, in AUD.
