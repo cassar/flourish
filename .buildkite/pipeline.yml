@@ -113,8 +113,11 @@ steps:
           --volume "$(pwd):/rails" \
           --workdir /rails \
           --memory 1g \
+          -e SECURITY_INBOX_URL="$$FLOURISH_SECURITY_INBOX_URL" \
+          -e AUDIT_REPOSITORY=flourish \
+          -e BUILDKITE_BUILD_URL \
           $$CI_IMAGE \
-          bash -c "git config --global --add safe.directory '*' && bundle exec bundler-audit check --update"
+          bash -c "git config --global --add safe.directory '*' && bin/audit"
       - sudo chown -R "$(id -u):$(id -g)" "$(pwd)" || true
     agents:
       queue: default-queue

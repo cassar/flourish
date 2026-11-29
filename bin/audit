@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+require "json"
+require "net/http"
+require "open3"
+
+system("bundle", "exec", "bundler-audit", "update", "--quiet")
+clean = system("bundle", "exec", "bundler-audit", "check")
+exit 0 if clean
+
+inbox_url = ENV["SECURITY_INBOX_URL"].to_s
+if inbox_url.empty?
+  warn "SECURITY_INBOX_URL is not set; not posting advisories."
+  exit 1
+end
+
+output, = Open3.capture2("bundle", "exec", "bundler-audit", "check", "--format", "json")
+results = begin
+  JSON.parse(output).fetch("results")
+rescue JSON::ParserError, KeyError, TypeError => error
+  warn "Could not read bundler-audit JSON (#{error.class}); not posting advisories."
+  exit 1
+end
+
+results.each do |result|
+  advisory = result["advisory"].to_h.except("path")
+  next unless result.dig("gem", "name") && advisory["id"]
+
+  payload = {
+    repository: ENV.fetch("AUDIT_REPOSITORY", File.basename(Dir.pwd)),
+    build_url: ENV["BUILDKITE_BUILD_URL"],
+    bundler_audit: result.merge("advisory" => advisory)
+  }
+  label = "#{result.dig("gem", "name")} #{advisory["id"]}"
+  begin
+    response = Net::HTTP.post(URI(inbox_url), payload.to_json, "Content-Type" => "application/json")
+    puts response.is_a?(Net::HTTPSuccess) ? "Posted #{label} to the security inbox." : "Posting #{label} failed: HTTP #{response.code}"
+  rescue StandardError => error
+    puts "Posting #{label} failed: #{error.class}: #{error.message}"
+  end
+end
+
+exit 1
