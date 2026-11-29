@@ -33,7 +33,7 @@
       <h1 class="sr-only">Pot <%= @pot.id %></h1>
       <%= link_to 'Contribute', new_pot_contribution_path(@pot), data: { contribute: true },
           class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-2' %>
-      <%= render 'shared/plant', class: 'size-32 mb-1', label: "Pot #{@pot.id}" %>
+      <%= render 'shared/plant', class: 'size-32 mb-1' %>
       <p class="text-sm text-base-content/60"><%= pluralize(count, 'person', plural: 'people') %></p>
     </section>
 
