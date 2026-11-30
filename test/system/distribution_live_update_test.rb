@@ -16,14 +16,7 @@ class DistributionLiveUpdateTest < ApplicationSystemTestCase
     end
 
     perform_enqueued_jobs do
-      dividend.update!(status: :paid_out)
-      PayOut.create!(
-        dividend: dividend,
-        currency: 'AUD',
-        amount_in_base_units: dividend.amount.amount_in_base_units,
-        fees_in_base_units: 0,
-        transaction_identifier: 'distribution-live-update-test-payout'
-      )
+      pay_out!(dividend, identifier: 'distribution-live-update-test-payout')
     end
 
     within(:xpath, "//div[@data-recipient='true'][contains(., '#{recipient_name}')]") do

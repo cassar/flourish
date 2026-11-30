@@ -36,4 +36,15 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   def sign_in_as(user)
     sign_in user
   end
+
+  def pay_out!(dividend, identifier:)
+    dividend.update!(status: :paid_out)
+    PayOut.create!(
+      dividend: dividend,
+      currency: 'AUD',
+      amount_in_base_units: dividend.amount.amount_in_base_units,
+      fees_in_base_units: 0,
+      transaction_identifier: identifier
+    )
+  end
 end

@@ -15,14 +15,7 @@ class MemberLiveUpdateTest < ApplicationSystemTestCase
     end
 
     perform_enqueued_jobs do
-      dividend.update!(status: :paid_out)
-      PayOut.create!(
-        dividend: dividend,
-        currency: 'AUD',
-        amount_in_base_units: dividend.amount.amount_in_base_units,
-        fees_in_base_units: 0,
-        transaction_identifier: 'member-live-update-test-payout'
-      )
+      pay_out!(dividend, identifier: 'member-live-update-test-payout')
     end
 
     within("[data-dividend='true']") do
