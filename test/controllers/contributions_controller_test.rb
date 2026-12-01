@@ -6,11 +6,7 @@ class ContributionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    sign_out :user
-
-    get new_pot_contribution_path(pots(:general))
-
-    assert_redirected_to new_user_session_path
+    assert_requires_sign_in { get new_pot_contribution_path(pots(:general)) }
   end
 
   test 'new explains what contributing does' do

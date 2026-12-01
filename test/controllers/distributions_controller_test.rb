@@ -6,11 +6,7 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    sign_out :user
-
-    get pot_distribution_path(pots(:general), distributions(:one))
-
-    assert_redirected_to new_user_session_path
+    assert_requires_sign_in { get pot_distribution_path(pots(:general), distributions(:one)) }
   end
 
   test 'is addressed by its number within the pot' do

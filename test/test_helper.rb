@@ -41,6 +41,14 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
     include Devise::Test::IntegrationHelpers
 
+    def assert_requires_sign_in
+      sign_out :user
+
+      yield
+
+      assert_redirected_to new_user_session_path
+    end
+
     def stub_eu_central_bank_request
       stub_request(:get, 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml')
         .with(

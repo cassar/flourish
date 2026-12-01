@@ -6,11 +6,7 @@ class PotMembershipsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    sign_out :user
-
-    delete pot_membership_path(pots(:general))
-
-    assert_redirected_to new_user_session_path
+    assert_requires_sign_in { delete pot_membership_path(pots(:general)) }
   end
 
   test 'leaving a pot removes me but keeps the pot and its history' do

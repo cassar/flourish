@@ -6,11 +6,7 @@ class MembersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    sign_out :user
-
-    get pot_member_path(pots(:general), members(:two))
-
-    assert_redirected_to new_user_session_path
+    assert_requires_sign_in { get pot_member_path(pots(:general), members(:two)) }
   end
 
   test 'pot page bubbles link to the member' do

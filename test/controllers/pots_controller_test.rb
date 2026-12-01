@@ -6,11 +6,7 @@ class PotsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    sign_out :user
-
-    get pots_path
-
-    assert_redirected_to new_user_session_path
+    assert_requires_sign_in { get pots_path }
   end
 
   test 'signing in lands on the pots index' do
