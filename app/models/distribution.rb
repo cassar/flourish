@@ -1,5 +1,5 @@
 class Distribution < ApplicationRecord
-  belongs_to :pot
+  belongs_to :pot, touch: true
 
   has_many :amounts, dependent: :destroy
   has_many :dividends, through: :amounts
