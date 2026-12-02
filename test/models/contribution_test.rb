@@ -43,11 +43,9 @@ class ContributionTest < ActiveSupport::TestCase
   end
 
   test 'transaction identifier validation' do
-    error = assert_raises ActiveRecord::RecordInvalid do
+    transaction_identifier_uniqueness_validation do
       contributions(:two).update! transaction_identifier: contributions(:one).transaction_identifier
     end
-
-    assert_match(/Transaction ID has already been taken/, error.message)
   end
 
   test 'currency inclusion validation' do

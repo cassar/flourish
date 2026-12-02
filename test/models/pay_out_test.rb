@@ -25,14 +25,12 @@ class PayOutTest < ActiveSupport::TestCase
   end
 
   test 'transaction identifier validation' do
-    error = assert_raises ActiveRecord::RecordInvalid do
+    transaction_identifier_uniqueness_validation do
       PayOut.new(
         amount_in_base_units: 500,
         transaction_identifier: pay_outs(:pay_out_complete).transaction_identifier
       ).save!
     end
-
-    assert_match(/Transaction ID has already been taken/, error.message)
   end
 
   test 'currency inclusion validation' do

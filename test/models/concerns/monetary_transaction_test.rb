@@ -30,4 +30,10 @@ module MonetaryTransactionTest
     assert_equal expected_base_units, @monetary_transaction.fees_in_base_units
     assert_equal expected_formatted, @monetary_transaction.fees_formatted
   end
+
+  def transaction_identifier_uniqueness_validation(&)
+    error = assert_raises(ActiveRecord::RecordInvalid, &)
+
+    assert_match(/Transaction ID has already been taken/, error.message)
+  end
 end
