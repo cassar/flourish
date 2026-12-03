@@ -1,3 +1,4 @@
+<%= turbo_stream_from @member %>
 <% @pots.each { |pot| concat turbo_stream_from(pot) } %>
 <%= render 'shared/app_header' %>
 

@@ -1,6 +1,7 @@
 class PotsController < ApplicationController
   def index
-    @pots = current_member.pots
+    @member = current_member
+    @pots = @member.pots
       .left_joins(:pot_memberships)
       .select('pots.*, COUNT(pot_memberships.id) AS people_count')
       .group('pots.id')
