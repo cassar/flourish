@@ -22,21 +22,13 @@ class User < ApplicationRecord
       .where(last_sign_in_at: nil)
   }
 
-  scope :distribution_preview_notify_enabled, lambda {
-    joins(member: :notification_preferences)
-      .where(notification_preferences: {
-        id: NotificationPreference.distribution_preview,
-        enabled: true
-      })
-  }
+  scope :distribution_preview_notify_enabled, -> { notify_enabled_for(NotificationPreference.distribution_preview) }
+  scope :distribution_settled_notify_enabled, -> { notify_enabled_for(NotificationPreference.distribution_settled) }
 
-  scope :distribution_settled_notify_enabled, lambda {
+  def self.notify_enabled_for(notification_name)
     joins(member: :notification_preferences)
-      .where(notification_preferences: {
-        id: NotificationPreference.distribution_settled,
-        enabled: true
-      })
-  }
+      .where(notification_preferences: { id: notification_name, enabled: true })
+  end
 
   def admin?
     email == ADMIN_EMAIL
