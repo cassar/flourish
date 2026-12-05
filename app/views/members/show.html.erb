@@ -2,13 +2,13 @@
 <%= render 'shared/app_header' %>
 
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
-  <%= render 'shared/back_link', path: pot_path(@pot), label: "Pot #{@pot.id}" %>
+  <%= render 'shared/back_link', path: pot_path(@pot), label: @pot.display_name %>
 
   <section class="bg-base-200 rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center max-w-md mx-auto">
     <p class="text-5xl" aria-hidden="true">🐝</p>
     <h1 class="mt-4 text-2xl font-semibold"><%= @member.display_name %></h1>
     <p class="mt-2 text-sm text-base-content/60">
-      In Pot <%= @pot.id %> since <%= @membership.created_at.strftime('%-d %b %Y') %>
+      In <%= @pot.display_name %> since <%= @membership.created_at.strftime('%-d %b %Y') %>
     </p>
   </section>
 

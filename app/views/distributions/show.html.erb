@@ -2,7 +2,7 @@
 <%= render 'shared/app_header' %>
 
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
-  <%= render 'shared/back_link', path: pot_path(@pot), label: "Pot #{@pot.id}" %>
+  <%= render 'shared/back_link', path: pot_path(@pot), label: @pot.display_name %>
 
   <% if (contribution = @distribution.contribution) %>
     <section class="mb-6 flex flex-col items-center">

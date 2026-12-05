@@ -16,7 +16,7 @@
         <article class="card bg-base-200 rounded-3xl relative transition hover:bg-base-300/60">
           <div class="card-body p-5 gap-2 items-center text-center">
             <h2 class="card-title text-lg">
-              <%= link_to "Pot #{pot.id}", pot_path(pot), class: 'after:absolute after:inset-0 after:rounded-3xl' %>
+              <%= link_to pot.display_name, pot_path(pot), class: 'after:absolute after:inset-0 after:rounded-3xl' %>
             </h2>
             <%= render 'shared/plant', class: 'size-16 my-1' %>
             <p class="text-sm text-base-content/60"><%= pluralize(pot.people_count, 'person', plural: 'people') %></p>

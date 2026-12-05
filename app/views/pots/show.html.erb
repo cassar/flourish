@@ -20,7 +20,7 @@
   <div class="flex justify-end mb-6 sm:mb-0 sm:absolute sm:right-0 sm:top-12 sm:z-10">
     <%= button_to 'Leave pot', pot_membership_path(@pot), method: :delete,
         class: 'btn btn-ghost btn-sm rounded-xl text-base-content/60 hover:text-error',
-        form: { data: { turbo_confirm: "Leave Pot #{@pot.id}?", confirm_button: 'Leave' } } %>
+        form: { data: { turbo_confirm: "Leave #{@pot.display_name}?", confirm_button: 'Leave' } } %>
   </div>
 
   <div class="flex flex-wrap items-center justify-center gap-2 sm:block sm:relative sm:aspect-square sm:mx-auto <%= large ? 'sm:max-w-3xl' : 'sm:max-w-2xl' %>">
@@ -31,7 +31,7 @@
     </svg>
 
     <section class="w-full mb-4 sm:mb-0 sm:w-52 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bg-base-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
-      <h1 class="sr-only">Pot <%= @pot.id %></h1>
+      <h1 class="sr-only"><%= @pot.display_name %></h1>
       <%= link_to 'Contribute', new_pot_contribution_path(@pot), data: { contribute: true },
           class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-2' %>
       <%= render 'shared/plant', class: 'size-32 mb-1' %>
