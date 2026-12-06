@@ -184,14 +184,14 @@
   resolved "https://registry.yarnpkg.com/@eslint-community/regexpp/-/regexpp-4.12.2.tgz#bccdf615bcf7b6e8db830ec0b8d21c9a25de597b"
   integrity sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==
 
-"@eslint/config-array@^0.23.5":
-  version "0.23.5"
-  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.5.tgz#56e86d243049195d8acc0c06a1b3dfdc3fa3de95"
-  integrity sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==
+"@eslint/config-array@^0.23.7":
+  version "0.23.7"
+  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.7.tgz#f34166bf1132532938e7dec769878857a92baf67"
+  integrity sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==
   dependencies:
     "@eslint/object-schema" "^3.0.5"
     debug "^4.3.1"
-    minimatch "^10.2.4"
+    minimatch "^11.0.5"
 
 "@eslint/config-helpers@^0.7.0":
   version "0.7.0"
@@ -225,104 +225,104 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@herb-tools/analysis@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/analysis/-/analysis-0.11.1.tgz#cd62bb5b948044eb616e079db5cbf188b7ab1d22"
-  integrity sha512-8KDK1n4PD1FWVNvTY9XmTKee5v01sqA1nqZHvj41sphrfPhPMU0b9J63Ui7gwIfe9EZuKFDYJPdFZDCTc/ofpw==
+"@herb-tools/analysis@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/analysis/-/analysis-0.11.3.tgz#57e037eaac5cba738f1848cb60b8948516f5dbdb"
+  integrity sha512-vK39JJ+f0YLso39slZQfDi4C5xJw1E2IOWvcl7suCzjKTxIpyQxwXp04V04mxXBRsNwPkvih4Ipcqp005W0d8Q==
   dependencies:
-    "@herb-tools/core" "0.11.1"
+    "@herb-tools/core" "0.11.3"
     picomatch "^4.0.7"
     tinyglobby "^0.2.15"
 
-"@herb-tools/client@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.11.1.tgz#c1f98a54dc0f2faf2478bf9d2ffb2839e3f8d8e0"
-  integrity sha512-CNneeRGATkVM3pN8mfhEVoi68gSdG0OLcOHhvUK4/hZgl7c0W35HirTHmerqQ4IeOcxc3BAnolh9ll55gcqSsQ==
+"@herb-tools/client@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/client/-/client-0.11.3.tgz#15d6d6e800ef474071d8762555d4b5c6a5b4104d"
+  integrity sha512-LSEYGMOMG6UqTEkO8bfBbIk5flDZKSHJN+D3698/UF/FxJr2Ye3Hazd+FQlMEnV3x47dXNYDLHwN8vMfYYzdew==
 
-"@herb-tools/config@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/config/-/config-0.11.1.tgz#11b72255b503bf338af5457db2732442be22cfb5"
-  integrity sha512-yZaRCuJZDwfokoqOA0rmjpZIAMQlAUmsaF1AUj/MvTeNTAU/urCPIg4oXYMg/fqme88pukis9ZpFd/T6icv+MA==
+"@herb-tools/config@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/config/-/config-0.11.3.tgz#9b6204796ede7cfde2f0abc4e9fc19fb8fcd21d4"
+  integrity sha512-10YQKIG2OIjoyCu+Psr4onZUcBHcxfsd0cXnzAoWPKxFClGlOWLVSu4cK2raw3+wlqpjRTIRQ4WIQoPgNLtMsQ==
   dependencies:
-    "@herb-tools/core" "0.11.1"
+    "@herb-tools/core" "0.11.3"
     picomatch "^4.0.7"
     tinyglobby "^0.2.16"
     yaml "^2.9.1"
 
-"@herb-tools/core@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.11.1.tgz#0811418316b9633936c8c4a2529f665536fc09fa"
-  integrity sha512-vWqHV+wh/BXOfg8EUmUZTuojb+YcQy2atIhs5X8pS12YQHtZB3924Uv5yA/Z+OIGc8U3mO8B07UH53O07WbJsA==
+"@herb-tools/core@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/core/-/core-0.11.3.tgz#e168912ee696b0c283e7ed2c79ab363268c667aa"
+  integrity sha512-2TOeWikojgu+PuP3eM51xHy9jUsmG6dUsq2vAWm4W73kq8FcLyhMJVthI3SQyteO3QAJSZLr5CnpKlQx2a2Oxg==
   dependencies:
-    "@ruby/prism" "^1.9.0"
+    "@ruby/prism" "2.1.0"
 
-"@herb-tools/highlighter@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.11.1.tgz#bf8bb7f04973d9a3aee325b5451bf8ec5acaacec"
-  integrity sha512-N+0b8fy8Xi4YNBklXVftWkJ56lXEI4MRix3BAtWGy6RdvLbMaS3KnC+Zck8hx7ZXPDyYz5y6WVwyZwt3TeuFKw==
+"@herb-tools/highlighter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/highlighter/-/highlighter-0.11.3.tgz#ee6a8e38484e851d8f91371fa323f35ba3ce2fcd"
+  integrity sha512-iW/zieZ5Y4ch9inP/fTTfTZlv2Qgmy5Q5LRfZsPXtJhs3NEE07pz5sB5qcQLA1MDBoe/QbTsvQgifO7EtrEwtA==
   dependencies:
-    "@herb-tools/core" "0.11.1"
-    "@herb-tools/node-wasm" "0.11.1"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
     ansi_up "^6.0.6"
 
-"@herb-tools/linter@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/linter/-/linter-0.11.1.tgz#cb764b3dac241f4ebc6b0581ad88775a424b5467"
-  integrity sha512-y3rcYCZGHd39gPJN23GSSiXCJO/cXIEHz1z0AbmEhx9OLYKQuIX1UJeGfOr+bGberkFkOl7ypYfneZFGJAnBOQ==
+"@herb-tools/linter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/linter/-/linter-0.11.3.tgz#8b93399d5e66a82554e78a376b9d80c1d5379250"
+  integrity sha512-MRe4ruUoHmellW5bi7O0xX1pE49QhkVGfh7iRKfUMFiUM2xATvv3lt/WNx0UxVEt1kv/El16yHn4GT0qscx/tg==
   dependencies:
-    "@herb-tools/analysis" "0.11.1"
-    "@herb-tools/client" "0.11.1"
-    "@herb-tools/config" "0.11.1"
-    "@herb-tools/core" "0.11.1"
-    "@herb-tools/highlighter" "0.11.1"
-    "@herb-tools/node-wasm" "0.11.1"
-    "@herb-tools/printer" "0.11.1"
-    "@herb-tools/rewriter" "0.11.1"
-    "@ruby/prism" "^1.9.0"
+    "@herb-tools/analysis" "0.11.3"
+    "@herb-tools/client" "0.11.3"
+    "@herb-tools/config" "0.11.3"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/highlighter" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
+    "@herb-tools/printer" "0.11.3"
+    "@herb-tools/rewriter" "0.11.3"
+    "@ruby/prism" "2.1.0"
     picomatch "^4.0.7"
     postcss "^8.5.29"
-    postcss-selector-parser "^7.1.6"
+    postcss-selector-parser "^7.2.1"
     tinyglobby "^0.2.15"
 
-"@herb-tools/node-wasm@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.11.1.tgz#d004a6ba138346ed6812aceafe6609d081911923"
-  integrity sha512-K/JBMe5ql6iFNOzS2GPL9z+xydrYHxn9MZafvXal/nAnfY6yNZLMfCsQED3FMKfOsQq4f8FSK2yhZrYYYn92lg==
+"@herb-tools/node-wasm@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/node-wasm/-/node-wasm-0.11.3.tgz#080909d14c456ccde6aeb2542856f4f7eb1e35ae"
+  integrity sha512-ouCtSuhteHjyzERHzZwMhwSIW8xD/5VtidR1MUYWTHGMMk1F6cd2x6f9UGpeYRlUJ70qTcXa+37HRU7NPdj5eg==
   dependencies:
-    "@herb-tools/core" "0.11.1"
-    "@ruby/prism" "^1.9.0"
+    "@herb-tools/core" "0.11.3"
+    "@ruby/prism" "2.1.0"
 
-"@herb-tools/printer@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/printer/-/printer-0.11.1.tgz#ea6e943dacb2a574afe3597bfef71ad54e3708f4"
-  integrity sha512-2tgruUQkJQBu1Hl5wAApuyTWgoG7NkqatT4nTYdtTiNVrroz/gksRtZjN5FN+yQ8ijpDRGIBN9SNGKGOiJq16g==
+"@herb-tools/printer@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/printer/-/printer-0.11.3.tgz#8615e2bf2c8c88a9779eb689649626c43e684db3"
+  integrity sha512-zmkZq6VcCAfZoHz0zZyBkJ19dArQhbFQNUqWfA9i/UXKGnwwiIpg7jfRgOhNrfs9G5pxHRLS4lZCdeAPJbubsg==
   dependencies:
-    "@herb-tools/config" "0.11.1"
-    "@herb-tools/core" "0.11.1"
-    "@herb-tools/node-wasm" "0.11.1"
+    "@herb-tools/config" "0.11.3"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/node-wasm" "0.11.3"
     tinyglobby "^0.2.15"
 
-"@herb-tools/rewriter@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/rewriter/-/rewriter-0.11.1.tgz#83de2b0881e21d2af73825240de0bdbd03df655a"
-  integrity sha512-+CSgfK7oiJMqqbt38LGoPFvBVfBOFMWv9CpxKl7sRt967q2UeGhtjzhzb2suowboXJ5gDUDWPMf8cKCZfpXBjA==
+"@herb-tools/rewriter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/rewriter/-/rewriter-0.11.3.tgz#a066eb7815c2cf1f3a73951a685a353ca8b298a9"
+  integrity sha512-AGV7N55NXxxyjE6O5hK2Kr4njFTqzAG7jrJdhAUivPiO21jM7uvy3tmmTuqbTIY5aaAijYSsTuJ67AiAJ3w4YQ==
   dependencies:
-    "@herb-tools/core" "0.11.1"
-    "@herb-tools/printer" "0.11.1"
-    "@herb-tools/tailwind-class-sorter" "0.11.1"
-    "@ruby/prism" "^1.9.0"
+    "@herb-tools/core" "0.11.3"
+    "@herb-tools/printer" "0.11.3"
+    "@herb-tools/tailwind-class-sorter" "0.11.3"
+    "@ruby/prism" "2.1.0"
     tinyglobby "^0.2.15"
 
-"@herb-tools/tailwind-class-sorter@0.11.1":
-  version "0.11.1"
-  resolved "https://registry.yarnpkg.com/@herb-tools/tailwind-class-sorter/-/tailwind-class-sorter-0.11.1.tgz#028f31aa4c4e4ee6862959c0a9e8f2ccda36374b"
-  integrity sha512-MBdTDXoRC0Nsz+VtiaAenl2LlIHfi9wuQeqg+F5rdrznsgvzc9DLCi76UflYFreNZ1j5ihRxF4fD19Sn31UenA==
+"@herb-tools/tailwind-class-sorter@0.11.3":
+  version "0.11.3"
+  resolved "https://registry.yarnpkg.com/@herb-tools/tailwind-class-sorter/-/tailwind-class-sorter-0.11.3.tgz#ffa6422df05022f00549d13f41105e48cf6fcda0"
+  integrity sha512-yYQx7vYkDaOKhB9ogKkMvAHpgWSDV9Vz+z4w5qCe2YnWYFTo2soIXw4KolRGqlLHaQLLxwpUxEpIc7ZxE0aTDA==
   dependencies:
     clear-module "^4.1.3"
     escalade "^3.2.0"
     jiti "^2.7.0"
     postcss "^8.5.29"
-    postcss-import "^17.0.0"
+    postcss-import "^17.0.1"
 
 "@hotwired/stimulus@^3.2.2":
   version "3.2.2"
@@ -349,7 +349,7 @@
   dependencies:
     "@humanfs/types" "^0.15.0"
 
-"@humanfs/node@^0.16.6":
+"@humanfs/node@^0.16.8":
   version "0.16.8"
   resolved "https://registry.yarnpkg.com/@humanfs/node/-/node-0.16.8.tgz#8f800cccc13f4f8cd3116e2d9c0a94939da3e3ed"
   integrity sha512-gE1eQNZ3R++kTzFUpdGlpmy8kDZD/MLyHqDwqjkVQI0JMdI1D51sy1H958PNXYkM2rAac7e5/CnIKZrHtPh3BQ==
@@ -521,22 +521,22 @@
     "@parcel/watcher-win32-ia32" "2.5.6"
     "@parcel/watcher-win32-x64" "2.5.6"
 
-"@playwright/test@^1.65.1":
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/@playwright/test/-/test-1.65.1.tgz#822b1ee23f210bde543297d31993e912be8a3bbc"
-  integrity sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==
+"@playwright/test@^1.65.2":
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/@playwright/test/-/test-1.65.2.tgz#7fc283a18f48fded9224827224af44c965aa0b41"
+  integrity sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==
   dependencies:
-    playwright "1.65.1"
+    playwright "1.65.2"
 
-"@rails/actioncable@>=7.0", "@rails/actioncable@^8.1.400":
-  version "8.1.400"
-  resolved "https://registry.yarnpkg.com/@rails/actioncable/-/actioncable-8.1.400.tgz#af41a431614e4abb007e65429197d1c5dbf43741"
-  integrity sha512-Qffc3/I9xcpeaal12hmi9EPRV3hz9FvakUHBR7kL0jpZviWwO9dyaG8F1ltcjkHIdFxQ5QqzRyequAWHMq17xQ==
+"@rails/actioncable@>=7.0", "@rails/actioncable@^8.1.401":
+  version "8.1.401"
+  resolved "https://registry.yarnpkg.com/@rails/actioncable/-/actioncable-8.1.401.tgz#59b5e7c6c3f39a97bd78f7e5ffc132057231af28"
+  integrity sha512-eZdEy9UmnsaeDHr5G5nFhdgsaMo9EZVq2JMAjqtNmVDqnKWHwvTMt0Ah1CWBf7g7BDLR3WCDgHS2aOhbpjqkWw==
 
-"@ruby/prism@^1.9.0":
-  version "1.9.0"
-  resolved "https://registry.yarnpkg.com/@ruby/prism/-/prism-1.9.0.tgz#064f599caf2288e8f0738875abbdd4bc4755df95"
-  integrity sha512-/j+JfP1eA0nCjx6c/8L6K/ENErmsqc6RMAba8rKYNz4RadrT7AW20u4WrjpWYWzdlk6k1YWHxoW9OS68w02+Vw==
+"@ruby/prism@2.1.0":
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/@ruby/prism/-/prism-2.1.0.tgz#c0467673a4537071d0108709fdd3a4912af49c75"
+  integrity sha512-+lMGoxR5YQ8HEX7e2EuLn4H9GBpaDIrIkwtaAdTo/+lhzCxijAOhjrNBMFJtFr+DhbX+32CrA+j0R/WsLYrefw==
 
 "@tailwindcss/cli@^4.3.3":
   version "4.3.3"
@@ -748,11 +748,6 @@ cross-spawn@^7.0.6:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-cssesc@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/cssesc/-/cssesc-3.0.0.tgz#37741919903b868565e1c09ea747445cd18983ee"
-  integrity sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==
-
 daisyui@^5.7.50:
   version "5.7.50"
   resolved "https://registry.yarnpkg.com/daisyui/-/daisyui-5.7.50.tgz#4f282eb62bd2427f48c994044c715ec83d65e25a"
@@ -850,18 +845,18 @@ eslint-visitor-keys@^5.0.1:
   resolved "https://registry.yarnpkg.com/eslint-visitor-keys/-/eslint-visitor-keys-5.0.1.tgz#9e3c9489697824d2d4ce3a8ad12628f91e9f59be"
   integrity sha512-tD40eHxA35h0PEIZNeIjkHoDR4YjjJp34biM0mDvplBe//mB+IHCqHDGV7pxF+7MklTvighcCPPZC7ynWyjdTA==
 
-eslint@^10.13.0:
-  version "10.13.0"
-  resolved "https://registry.yarnpkg.com/eslint/-/eslint-10.13.0.tgz#a8a4742648c0fa9131f429b509de5407682d4864"
-  integrity sha512-UohDjD4zSzEwhf58M3O7vc/ycc8O1I7dNlhtD0WxE8Px8EHNJKtUwzBqrzeGhisRuv2ag4sAYswszCJRgKXYUg==
+eslint@^10.16.0:
+  version "10.16.0"
+  resolved "https://registry.yarnpkg.com/eslint/-/eslint-10.16.0.tgz#2e0ea3be9faded0cba3862057513d9da2a12d1f8"
+  integrity sha512-Xu3PRLG/wCaZWZ20gkExUcNqL2mWWsXTR+Lln3Sof4Y9WuA678fH9hrlQ8B6UNwbTnsKdDdBYOd2jxtycXVTGQ==
   dependencies:
     "@eslint-community/eslint-utils" "^4.8.0"
     "@eslint-community/regexpp" "^4.12.2"
-    "@eslint/config-array" "^0.23.5"
+    "@eslint/config-array" "^0.23.7"
     "@eslint/config-helpers" "^0.7.0"
     "@eslint/core" "^1.2.1"
     "@eslint/plugin-kit" "^0.7.3"
-    "@humanfs/node" "^0.16.6"
+    "@humanfs/node" "^0.16.8"
     "@humanwhocodes/module-importer" "^1.0.1"
     "@humanwhocodes/retry" "^0.4.2"
     "@types/estree" "^1.0.6"
@@ -882,7 +877,7 @@ eslint@^10.13.0:
     imurmurhash "^0.1.4"
     is-glob "^4.0.0"
     json-stable-stringify-without-jsonify "^1.0.1"
-    minimatch "^10.2.5"
+    minimatch "^11.0.5"
     natural-compare "^1.4.0"
     optionator "^0.9.3"
 
@@ -980,10 +975,10 @@ glob-parent@^6.0.2:
   dependencies:
     is-glob "^4.0.3"
 
-globals@^17.13.0:
-  version "17.13.0"
-  resolved "https://registry.yarnpkg.com/globals/-/globals-17.13.0.tgz#ab2134b5ededbf2fbe2831dd0acc36f4f1ddeac5"
-  integrity sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==
+globals@^17.15.0:
+  version "17.15.0"
+  resolved "https://registry.yarnpkg.com/globals/-/globals-17.15.0.tgz#7d310b41777bcaa28fd4dfe893d6cf0c9250ca49"
+  integrity sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==
 
 graceful-fs@^4.2.4:
   version "4.2.11"
@@ -1166,7 +1161,7 @@ magic-string@^0.30.21:
   dependencies:
     "@jridgewell/sourcemap-codec" "^1.5.5"
 
-minimatch@11.0.10, minimatch@^10.2.4, minimatch@^10.2.5:
+minimatch@11.0.10, minimatch@^11.0.5:
   version "11.0.10"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.10.tgz#082ab490cc2f93849ecd04eed8175060fdd7c5c8"
   integrity sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==
@@ -1257,19 +1252,19 @@ picomatch@^4.0.3, picomatch@^4.0.4, picomatch@^4.0.7:
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.7.tgz#6313360034ccb36b3dc61ecbdff78121f90fe21f"
   integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
 
-playwright-core@1.65.1:
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.65.1.tgz#ea9d4983fbe419d51b469c8d8453a74f0aaab60a"
-  integrity sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==
+playwright-core@1.65.2:
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.65.2.tgz#10b242db00a3cf9d01d2cc38cd91afb66664be6c"
+  integrity sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==
 
-playwright@1.65.1:
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.65.1.tgz#e6a96dacf283226155c38e93617076859ec53e70"
-  integrity sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==
+playwright@1.65.2:
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.65.2.tgz#0d52d659720f7bd5fe1bfd26602c442092e23487"
+  integrity sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==
   dependencies:
-    playwright-core "1.65.1"
+    playwright-core "1.65.2"
 
-postcss-import@^17.0.0:
+postcss-import@^17.0.1:
   version "17.0.1"
   resolved "https://registry.yarnpkg.com/postcss-import/-/postcss-import-17.0.1.tgz#0029c412a7468bf65a12f8d40c623fd95cca3d29"
   integrity sha512-lthLZRa+sMc/xo+lG7TMUvOviwP9ngR0VULnvfXTyOE3JIc0mFrbjcubI6Jx52X+B3IKt9yfp6wwVWE768JezA==
@@ -1278,12 +1273,11 @@ postcss-import@^17.0.0:
     read-cache "^1.0.0"
     resolve "^1.1.7"
 
-postcss-selector-parser@^7.1.6:
-  version "7.1.6"
-  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.1.6.tgz#45e970f2d93d4547d6754167ed1132f43012c4bf"
-  integrity sha512-7qASPzhKF2l2KLboRZux8CCTRMdGiV08vWmyKzPz22qZ7ZjQBOeY7rNzNoCLSUiftJ7HUq0GERHmxw/t0dCdMw==
+postcss-selector-parser@^7.2.1:
+  version "7.2.1"
+  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz#7d53306479cfe1f40117f80aa6331e31667bc845"
+  integrity sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==
   dependencies:
-    cssesc "^3.0.0"
     util-deprecate "^1.0.2"
 
 postcss-value-parser@^4.0.0:
