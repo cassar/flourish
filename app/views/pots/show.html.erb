@@ -51,7 +51,7 @@
   <section class="mt-12">
     <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 px-2">Distributions</h2>
     <% if @distributions.empty? %>
-      <p class="bg-base-200 rounded-3xl p-6 text-center text-sm text-base-content/60">No distributions yet.</p>
+      <%= render 'shared/empty_state', message: 'No distributions yet.' %>
     <% else %>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
         <% @distributions.each do |distribution| %>

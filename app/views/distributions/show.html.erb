@@ -24,7 +24,7 @@
   <section class="mt-10 max-w-md mx-auto">
     <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 text-center">Paid to</h2>
     <% if @dividends.empty? %>
-      <p class="bg-base-200 rounded-3xl p-6 text-center text-sm text-base-content/60">No one was paid from this distribution.</p>
+      <%= render 'shared/empty_state', message: 'No one was paid from this distribution.' %>
     <% else %>
       <div class="flex flex-wrap justify-center gap-2">
         <% @dividends.each do |dividend| %>
