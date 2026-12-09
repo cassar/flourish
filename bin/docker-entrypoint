@@ -6,10 +6,9 @@ fi
 
 if [ "${1}" == "./bin/thrust" ] && [ "${2}" == "./bin/rails" ] && [ "${3}" == "server" ]; then
   mkdir -p storage/db
-  litestream restore -config /rails/config/litestream.yml -if-replica-exists -if-db-not-exists /rails/storage/db/production.sqlite3
-  litestream restore -config /rails/config/litestream.yml -if-replica-exists -if-db-not-exists /rails/storage/db/production_cache.sqlite3
-  litestream restore -config /rails/config/litestream.yml -if-replica-exists -if-db-not-exists /rails/storage/db/production_queue.sqlite3
-  litestream restore -config /rails/config/litestream.yml -if-replica-exists -if-db-not-exists /rails/storage/db/production_cable.sqlite3
+  for db in production production_cache production_queue production_cable; do
+    litestream restore -config /rails/config/litestream.yml -if-replica-exists -if-db-not-exists "/rails/storage/db/${db}.sqlite3"
+  done
   ./bin/rails db:prepare
   exec litestream replicate -config /rails/config/litestream.yml --exec "$*"
 fi
