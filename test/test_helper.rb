@@ -9,7 +9,6 @@ SimpleCov.start 'rails' do
   group 'Controllers', 'app/controllers'
   group 'Services',    'app/services'
   group 'Jobs',        'app/jobs'
-  group 'Helpers',     'app/helpers'
 
   skip 'app/jobs/application_job.rb'
   skip 'app/channels/application_cable/channel.rb'
