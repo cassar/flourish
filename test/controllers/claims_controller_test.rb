@@ -3,9 +3,7 @@ require 'test_helper'
 class ClaimsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @pot = pots(:general)
-    @distribution = @pot.distributions.create!(number: 10, amount_in_base_units: 1_000)
-    @pot.contributions.create!(member: members(:one), distribution: @distribution,
-                               amount_in_base_units: 1_000, currency: 'AUD')
+    @distribution = create_open_distribution
     sign_in users(:admin)
   end
 

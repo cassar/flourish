@@ -1,11 +1,7 @@
 require 'test_helper'
 
 class ClaimTest < ActiveSupport::TestCase
-  setup do
-    @distribution = pots(:general).distributions.create!(number: 10, amount_in_base_units: 1_000)
-    pots(:general).contributions.create!(member: members(:one), distribution: @distribution,
-                                         amount_in_base_units: 1_000, currency: 'AUD')
-  end
+  setup { @distribution = create_open_distribution }
 
   test 'a pot member can claim an open distribution' do
     assert Claim.create!(distribution: @distribution, member: members(:two))

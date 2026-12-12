@@ -48,6 +48,13 @@ module ActiveSupport
       assert_redirected_to new_user_session_path
     end
 
+    def create_open_distribution(cents: 1_000)
+      distribution = pots(:general).distributions.create!(number: 10, amount_in_base_units: cents)
+      pots(:general).contributions.create!(member: members(:one), distribution:,
+                                           amount_in_base_units: [cents, 1].max, currency: 'AUD')
+      distribution
+    end
+
     def stub_eu_central_bank_request
       stub_request(:get, 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml')
         .with(
