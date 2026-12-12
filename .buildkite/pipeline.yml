@@ -1,8 +1,11 @@
 steps:
   - label: ":docker: Warm CI Cache"
     key: warm-cache
+    # Main gets its own lane (${BUILDKITE_BRANCH:0:4} = "main") so it never queues
+    # behind a burst of Dependabot ("depe") or runtime-bump ("runt") CI image
+    # rebuilds; PR branches of one kind still share a lane.
     concurrency: 1
-    concurrency_group: cassar/docker-ci-cache/flourish
+    concurrency_group: cassar/docker-ci-cache/flourish/${BUILDKITE_BRANCH:0:4}
     command: |
       REGISTRY=100.115.240.52:5555
       CI_REPO=flourish-ci
