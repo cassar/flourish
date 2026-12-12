@@ -18,10 +18,17 @@ steps:
           --build-arg BUILDKIT_INLINE_CACHE=1 \
           --label service=flourish_ci \
           -t $$REGISTRY/$$CI_REPO:$$LOCK_SHA \
-          -t $$REGISTRY/$$CI_REPO:latest \
           .
         docker push $$REGISTRY/$$CI_REPO:$$LOCK_SHA
-        docker push $$REGISTRY/$$CI_REPO:latest
+      fi
+      # Only main moves :latest. docker-prune.sh deletes every registry tag whose
+      # digest differs from :latest, so a PR build moving it got main's CI image
+      # deleted and main's next build had to rebuild it (~4 min). On main, also
+      # point :latest at an image a PR already built, or the prune deletes that.
+      if [ "$$BUILDKITE_BRANCH" = "main" ]; then
+        docker pull -q $$REGISTRY/$$CI_REPO:$$LOCK_SHA
+        docker tag $$REGISTRY/$$CI_REPO:$$LOCK_SHA $$REGISTRY/$$CI_REPO:latest
+        docker push -q $$REGISTRY/$$CI_REPO:latest
       fi
     agents:
       queue: default-queue
