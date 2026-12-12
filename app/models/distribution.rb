@@ -57,6 +57,9 @@ class Distribution < ApplicationRecord
     closed = transaction do
       next false unless mark_closed == 1
 
+      # mark_closed updates the row directly, skipping callbacks, so touch to
+      # broadcast the refresh ourselves (and reach the pot's page, via touch: true).
+      touch # rubocop:disable Rails/SkipsModelValidations
       issue_dividends
       true
     end
