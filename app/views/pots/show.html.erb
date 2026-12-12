@@ -61,6 +61,9 @@
               <%= distribution.amount_formatted_without_currency %>
               <span class="text-xs font-normal text-base-content/50">AUD</span>
             </p>
+            <% if distribution.open? %>
+              <span class="badge badge-success badge-sm mt-1">Open for claims</span>
+            <% end %>
           <% end %>
         <% end %>
       </div>

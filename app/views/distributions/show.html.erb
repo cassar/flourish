@@ -21,19 +21,50 @@
     <p class="mt-4 text-sm text-base-content/60"><%= @distribution.date_formatted %></p>
   </section>
 
-  <section class="mt-10 max-w-md mx-auto">
-    <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 text-center">Paid to</h2>
-    <% if @dividends.empty? %>
-      <%= render 'shared/empty_state', message: 'No one was paid from this distribution.' %>
-    <% else %>
-      <div class="flex flex-wrap justify-center gap-2">
-        <% @dividends.each do |dividend| %>
-          <%= render 'shared/person_card', data_attribute: 'recipient', flex: true,
-              badge: ('Pending' if dividend.pending_payout?),
-              name: dividend.member&.display_name || 'Former member',
-              amount: (dividend.pay_out || dividend.amount).amount_formatted %>
-        <% end %>
-      </div>
-    <% end %>
-  </section>
+  <% if @distribution.open? %>
+    <section class="mt-10 max-w-md mx-auto flex flex-col items-center text-center" data-claims>
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-1">Open for claims</h2>
+      <p class="text-sm text-base-content/60 mb-4">
+        Closes <%= @distribution.closes_at.strftime('%a, %-d %b at %-l:%M %P') %>.
+        Everyone who claims gets an equal share.
+      </p>
+
+      <% if @distribution.contributor_id == current_member.id %>
+        <p class="text-sm text-base-content/60 mb-4">This is your contribution. You'll pay out whoever claims.</p>
+      <% elsif @distribution.claimed_by?(current_member) %>
+        <%= button_to 'Withdraw claim', pot_distribution_claim_path(@pot, @distribution), method: :delete,
+            class: 'btn btn-ghost btn-sm rounded-xl text-base-content/60 mb-4' %>
+      <% else %>
+        <%= button_to 'Claim a share', pot_distribution_claim_path(@pot, @distribution),
+            class: 'btn btn-primary rounded-2xl px-6 mb-4' %>
+      <% end %>
+
+      <% if @claims.empty? %>
+        <%= render 'shared/empty_state', message: 'No one has claimed yet.' %>
+      <% else %>
+        <div class="flex flex-wrap justify-center gap-2">
+          <% @claims.each do |claim| %>
+            <%= render 'shared/person_card', data_attribute: 'claimant', flex: false, badge: nil,
+                name: claim.member.display_name, amount: claim.created_at.strftime('Claimed %-d %b') %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  <% else %>
+    <section class="mt-10 max-w-md mx-auto">
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 text-center">Paid to</h2>
+      <% if @dividends.empty? %>
+        <%= render 'shared/empty_state', message: 'No one was paid from this distribution.' %>
+      <% else %>
+        <div class="flex flex-wrap justify-center gap-2">
+          <% @dividends.each do |dividend| %>
+            <%= render 'shared/person_card', data_attribute: 'recipient', flex: true,
+                badge: ('Pending' if dividend.pending_payout?),
+                name: dividend.member&.display_name || 'Former member',
+                amount: (dividend.pay_out || dividend.amount).amount_formatted %>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
 </div>

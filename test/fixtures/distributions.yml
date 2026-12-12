@@ -4,7 +4,11 @@ one:
   number: 1
   pot: general
   amount_in_base_units: 123456
+  closes_at: <%= 2.days.ago %>
+  closed_at: <%= 2.days.ago %>
 
 two:
   number: 2
   pot: general
+  closes_at: <%= 2.days.ago %>
+  closed_at: <%= 2.days.ago %>

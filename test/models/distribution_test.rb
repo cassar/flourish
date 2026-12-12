@@ -90,4 +90,20 @@ class DistributionTest < ActiveSupport::TestCase
   test 'amount_formatted_without_currency' do
     assert_equal '$1,234.56', distributions(:one).amount_formatted_without_currency
   end
+
+  test 'closes a day after it is created unless told otherwise' do
+    freeze_time do
+      distribution = Distribution.create!(number: 999, pot: pots(:general))
+
+      assert_equal 1.day.from_now, distribution.closes_at
+      assert_predicate distribution, :open?
+    end
+  end
+
+  test 'due is open distributions past their closing time' do
+    due = Distribution.create!(number: 998, pot: pots(:general), closes_at: 1.minute.ago)
+    Distribution.create!(number: 999, pot: pots(:general))
+
+    assert_equal [due], Distribution.due.to_a
+  end
 end

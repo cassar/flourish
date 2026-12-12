@@ -35,7 +35,7 @@ test_member.pots.order(:id).each_with_index do |pot, index|
 
   members = pot.members.order(:id).to_a
   [12_000, 4_550, 25_000, 800].first(index + 1).each.with_index(1) do |cents, number|
-    distribution = pot.distributions.create!(number:, amount_in_base_units: cents)
+    distribution = pot.distributions.create!(number:, amount_in_base_units: cents, closed_at: Time.current)
 
     # Each distribution pays out one member's contribution; they take turns.
     distribution.create_contribution!(pot:, member: members[(number - 1) % members.size],

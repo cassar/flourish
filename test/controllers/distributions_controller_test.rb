@@ -79,4 +79,44 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select 'a[data-distribution][href=?]', pot_distribution_path(pots(:general), distributions(:one))
   end
+
+  test 'an open distribution lets other members claim and lists who has' do
+    distribution = open_distribution
+    distribution.claims.create!(member: members(:two))
+    sign_in users(:admin)
+
+    get pot_distribution_path(pots(:general), distribution)
+
+    assert_select '[data-claims] h2', 'Open for claims'
+    assert_select 'button', 'Claim a share'
+    assert_select '[data-claimant]', 1
+    assert_select '[data-recipient]', 0
+  end
+
+  test 'a claimant can withdraw' do
+    distribution = open_distribution
+    distribution.claims.create!(member: members(:admin))
+    sign_in users(:admin)
+
+    get pot_distribution_path(pots(:general), distribution)
+
+    assert_select 'button', 'Withdraw claim'
+  end
+
+  test 'the contributor sees they will pay out claimants, with no claim button' do
+    get pot_distribution_path(pots(:general), open_distribution)
+
+    assert_select '[data-claims] p', /You.ll pay out whoever claims/
+    assert_select 'button', text: 'Claim a share', count: 0
+    assert_select '[data-claims]', text: /No one has claimed yet/
+  end
+
+  private
+
+  def open_distribution
+    distribution = pots(:general).distributions.create!(number: 10, amount_in_base_units: 1_000)
+    pots(:general).contributions.create!(member: members(:one), distribution:,
+                                         amount_in_base_units: 1_000, currency: 'AUD')
+    distribution
+  end
 end

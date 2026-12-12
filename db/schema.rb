@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_11_21_000001) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_12_000001) do
   create_table "activity_logs", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "message", null: false
@@ -24,6 +24,16 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_21_000001) do
     t.bigint "distribution_id", null: false
     t.datetime "updated_at", null: false
     t.index ["distribution_id"], name: "index_amounts_on_distribution_id"
+  end
+
+  create_table "claims", force: :cascade do |t|
+    t.integer "distribution_id", null: false
+    t.integer "member_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["distribution_id", "member_id"], name: "index_claims_on_distribution_id_and_member_id", unique: true
+    t.index ["distribution_id"], name: "index_claims_on_distribution_id"
+    t.index ["member_id"], name: "index_claims_on_member_id"
   end
 
   create_table "contributions", force: :cascade do |t|
@@ -49,6 +59,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_21_000001) do
     t.datetime "updated_at", null: false
     t.integer "pot_id", null: false
     t.integer "amount_in_base_units", default: 0, null: false
+    t.datetime "closes_at", null: false
+    t.datetime "closed_at"
+    t.index ["closed_at", "closes_at"], name: "index_distributions_on_closed_at_and_closes_at"
     t.index ["pot_id", "number"], name: "index_distributions_on_pot_id_and_number", unique: true
     t.index ["pot_id"], name: "index_distributions_on_pot_id"
   end
@@ -154,6 +167,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_11_21_000001) do
   end
 
   add_foreign_key "amounts", "distributions"
+  add_foreign_key "claims", "distributions"
+  add_foreign_key "claims", "members"
   add_foreign_key "contributions", "distributions"
   add_foreign_key "contributions", "members"
   add_foreign_key "contributions", "pots"

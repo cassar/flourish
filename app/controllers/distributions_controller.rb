@@ -6,5 +6,6 @@ class DistributionsController < ApplicationController
     @dividends = @distribution.dividends
       .includes(:member, :pay_out, :amount)
       .order(:status, :id)
+    @claims = @distribution.claims.includes(:member).order(:created_at, :id)
   end
 end

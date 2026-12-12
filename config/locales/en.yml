@@ -6,6 +6,12 @@ en:
     contributions:
       create:
         success: "Thanks! Distribution %{name} has been created."
+    claims:
+      create:
+        success: "Claimed. Your share is issued when it closes."
+      destroy:
+        success: "Claim withdrawn."
+        closed: "This distribution has closed."
     pot_memberships:
       destroy:
         success: "You left %{name}."
@@ -23,3 +29,5 @@ en:
         unsupported_currency: "%{value} is not a supported currency"
         invalid_url: 'must be a valid URL'
         is_distribution_contributor: "can't receive a dividend from their own distribution"
+        closed: "is closed"
+        not_a_recipient: "can't claim from this distribution"

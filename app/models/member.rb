@@ -4,6 +4,7 @@ class Member < ApplicationRecord
   has_many :dividends, dependent: :nullify
   has_many :contributions, dependent: :nullify
   has_many :notification_preferences, dependent: :destroy
+  has_many :claims, dependent: :destroy
 
   has_many :pot_memberships, dependent: :destroy
   has_many :pots, through: :pot_memberships
