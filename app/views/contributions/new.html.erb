@@ -1,7 +1,5 @@
 <%= render 'shared/app_header' %>
 
-<% others = @pot.members.count - 1 %>
-
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
   <%= render 'shared/back_link', path: pot_path(@pot), label: @pot.display_name %>
 
@@ -31,8 +29,8 @@
         <ol class="space-y-3 text-sm">
           <% [
             ['A new distribution is created', "for your contribution, in #{@pot.display_name}."],
-            ['Everyone in the pot is notified', 'so they know it’s on its way.'],
-            ['It closes after a day', "and dividends are paid out to the #{pluralize(others, 'other member')}."]
+            ['Everyone in the pot is notified', 'so they know they can claim a portion.'],
+            ['It closes after a day', 'and dividends are issued to any members that claim and assigned to you to pay out.']
           ].each.with_index(1) do |(title, detail), step| %>
             <li class="flex gap-3">
               <span class="flex-none size-6 rounded-full bg-primary text-primary-content text-xs font-semibold flex items-center justify-center"><%= step %></span>

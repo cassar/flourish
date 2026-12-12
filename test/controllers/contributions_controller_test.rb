@@ -17,7 +17,7 @@ class ContributionsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'input[name=?]', 'contribution[amount]'
     assert_select 'ol li', text: /new distribution is created/
     assert_select 'ol li', text: /Everyone in the pot is notified/
-    assert_select 'ol li', text: /closes after a day.*3 other members/m
+    assert_select 'ol li', text: /closes after a day.*assigned to you to pay out/m
   end
 
   test 'create makes the next distribution, paid out by my contribution' do
