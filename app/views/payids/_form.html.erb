@@ -1,0 +1,5 @@
+<%= form_with model: current_member, url: payid_path, method: :patch, class: 'flex gap-2 w-full', data: { payid_form: true } do |f| %>
+  <%= f.text_field :payid, placeholder: 'Email or mobile', required: true, autocomplete: 'off',
+      aria: { label: 'Your PayID' }, class: 'input rounded-2xl grow' %>
+  <%= f.submit 'Save PayID', class: 'btn btn-primary rounded-2xl' %>
+<% end %>

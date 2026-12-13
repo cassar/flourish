@@ -2,7 +2,7 @@
   <p class="text-sm font-medium<%= ' flex items-center justify-center gap-2' if flex %>">
     <%= name %>
     <% if badge %>
-      <span class="badge badge-warning badge-sm"><%= badge %></span>
+      <span class="badge <%= local_assigns.fetch(:badge_class, 'badge-warning') %> badge-sm"><%= badge %></span>
     <% end %>
   </p>
   <p class="text-xs text-base-content/60 tabular-nums"><%= amount %></p>

@@ -16,6 +16,13 @@ class Member < ApplicationRecord
   validates :paypalme_handle, uniqueness: { allow_nil: true, case_sensitive: false }
   encrypts :paypalme_handle, deterministic: true, downcase: true
 
+  # An Australian PayID: an email address or mobile number that bank payments can be sent to.
+  encrypts :payid
+  normalizes :payid, with: ->(payid) { (payid.include?('@') ? payid.strip : payid.delete(' ')).presence }
+  validates :payid, length: { maximum: 254 }, format: {
+    with: /\A([^@\s]+@[^@\s]+\.[^@\s]+|(\+?61|0)4\d{8})\z/, allow_nil: true, message: :invalid_payid
+  }
+
   include CurrencyValidator
 
   scope :active, lambda {

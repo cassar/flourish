@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_12_000001) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_13_000001) do
   create_table "activity_logs", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "message", null: false
@@ -92,6 +92,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_12_000001) do
     t.string "paypalme_handle", limit: 1024
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
+    t.string "payid", limit: 1024
     t.index ["paypalme_handle"], name: "index_members_on_paypalme_handle", unique: true
     t.index ["user_id"], name: "index_members_on_user_id", unique: true
   end

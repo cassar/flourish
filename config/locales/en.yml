@@ -12,6 +12,17 @@ en:
       destroy:
         success: "Claim withdrawn."
         closed: "This distribution has closed."
+    payments:
+      create:
+        success: "Marked as paid. They'll confirm when it arrives."
+        not_allowed: "Only the contributor can mark a pending dividend as paid."
+    receipts:
+      create:
+        success: "Thanks for confirming you received it."
+        not_allowed: "Only the recipient can confirm a dividend that has been sent."
+    payids:
+      update:
+        success: "PayID saved."
     pot_memberships:
       destroy:
         success: "You left %{name}."
@@ -20,6 +31,7 @@ en:
     attributes:
       member:
         paypalme_handle: "PayPal.Me Handle"
+        payid: "PayID"
       contribution:
         transaction_identifier: 'Transaction ID'
       pay_out:
@@ -28,6 +40,7 @@ en:
       messages:
         unsupported_currency: "%{value} is not a supported currency"
         invalid_url: 'must be a valid URL'
+        invalid_payid: "must be an email address or Australian mobile number"
         is_distribution_contributor: "can't receive a dividend from their own distribution"
         closed: "is closed"
         not_a_recipient: "can't claim from this distribution"

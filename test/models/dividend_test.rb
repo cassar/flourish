@@ -65,4 +65,21 @@ class DividendTest < ActiveSupport::TestCase
   test 'defaults to pending payout' do
     assert_predicate Dividend.new, :pending_payout?
   end
+
+  test 'mark_sent! records a pay out for the full amount and marks it sent' do
+    dividend = dividends(:pending_payout_two)
+
+    dividend.mark_sent!
+
+    assert_predicate dividend, :sent?
+    assert_equal amounts(:two).amount_in_base_units, dividend.pay_out.amount_in_base_units
+    assert_equal 'HKD', dividend.pay_out.currency
+    assert_equal "payid-dividend-#{dividend.id}", dividend.pay_out.transaction_identifier
+  end
+
+  test 'badge' do
+    assert_equal 'Pending', Dividend.new(status: :pending_payout).badge
+    assert_equal 'Sent', Dividend.new(status: :sent).badge
+    assert_nil Dividend.new(status: :paid_out).badge
+  end
 end

@@ -1,0 +1,72 @@
+<%= turbo_stream_from @distribution %>
+<%= render 'shared/app_header' %>
+
+<%
+  recipient = @dividend.member
+  recipient_name = recipient&.display_name || 'Former member'
+  contributor_name = @contributor&.display_name || 'The contributor'
+  amount = @dividend.amount.amount_formatted
+  contributor = @contributor == current_member
+  receiving = recipient == current_member
+%>
+
+<div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
+  <%= render 'shared/back_link', path: pot_distribution_path(@pot, @distribution), label: "Distribution #{@distribution.name}" %>
+
+  <section class="bg-base-200 rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center max-w-md mx-auto">
+    <h1 class="text-sm uppercase tracking-widest text-base-content/50 font-medium">
+      <%= receiving ? 'Your dividend' : "Dividend to #{recipient_name}" %>
+    </h1>
+    <p class="mt-4 text-5xl font-semibold tabular-nums text-primary"><%= amount %></p>
+    <p class="mt-4 text-sm text-base-content/60" data-dividend-status>
+      <% if @dividend.pending_payout? %>
+        Waiting for <%= contributor ? 'you' : contributor_name %> to pay
+      <% elsif @dividend.sent? %>
+        Paid by <%= contributor ? 'you' : contributor_name %>, waiting for <%= receiving ? 'you' : recipient_name %> to confirm
+      <% else %>
+        Received ✓
+      <% end %>
+    </p>
+  </section>
+
+  <section class="mt-8 max-w-md mx-auto flex flex-col items-center text-center gap-4">
+    <% if contributor && @dividend.pending_payout? %>
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium">Pay <%= recipient_name %></h2>
+      <% if recipient&.payid %>
+        <dl class="w-full bg-base-200 rounded-2xl px-5 py-4 text-left grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="text-base-content/60">PayID</dt>
+          <dd class="font-medium select-all break-all" data-payid><%= recipient.payid %></dd>
+          <dt class="text-base-content/60">Amount</dt>
+          <dd class="font-medium tabular-nums"><%= amount %></dd>
+          <dt class="text-base-content/60">Reference</dt>
+          <dd class="font-medium select-all">Flourish <%= @distribution.name %></dd>
+        </dl>
+        <p class="text-sm text-base-content/60">Send it from your banking app, then confirm here.</p>
+        <%= button_to "I've paid #{recipient_name}", pot_distribution_dividend_payment_path(@pot, @distribution, @dividend),
+            class: 'btn btn-primary rounded-2xl w-full',
+            form: { data: { turbo_confirm: "Confirm you've sent #{amount} to #{recipient_name}?", confirm_button: "I've paid" } } %>
+      <% else %>
+        <%= render 'shared/empty_state', message: "#{recipient_name} hasn't added a PayID yet." %>
+      <% end %>
+
+    <% elsif receiving && @dividend.sent? %>
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium">Did it arrive?</h2>
+      <p class="text-sm">
+        <%= contributor_name %> says they've sent <span class="font-medium"><%= amount %></span>
+        to your PayID <span class="font-medium whitespace-nowrap"><%= current_member.payid %></span>.
+      </p>
+      <%= button_to 'Yes, I received it', pot_distribution_dividend_receipt_path(@pot, @distribution, @dividend),
+          class: 'btn btn-primary rounded-2xl w-full',
+          form: { data: { turbo_confirm: "Confirm #{amount} arrived in your account?", confirm_button: 'Received' } } %>
+
+    <% elsif receiving && @dividend.pending_payout? %>
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium">Your PayID</h2>
+      <% if current_member.payid %>
+        <p class="text-sm"><%= contributor_name %> will pay you at <span class="font-medium whitespace-nowrap"><%= current_member.payid %></span>.</p>
+      <% else %>
+        <p class="text-sm">Add a PayID so <%= contributor_name %> knows where to send it.</p>
+      <% end %>
+      <%= render 'payids/form' %>
+    <% end %>
+  </section>
+</div>

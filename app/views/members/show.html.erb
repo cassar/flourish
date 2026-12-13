@@ -12,6 +12,14 @@
     </p>
   </section>
 
+  <% if @member == current_member %>
+    <section class="mt-10 max-w-md mx-auto flex flex-col items-center text-center gap-3">
+      <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium">Your PayID</h2>
+      <p class="text-sm text-base-content/60">Where contributors send your dividends.</p>
+      <%= render 'payids/form' %>
+    </section>
+  <% end %>
+
   <section class="mt-10 max-w-md mx-auto">
     <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 text-center">Contributions</h2>
     <% if @contributions.empty? %>
@@ -35,7 +43,7 @@
         <% @dividends.each do |dividend| %>
           <%= render 'members/activity_row', data_attribute: 'dividend', distribution: dividend.amount.distribution,
               amount: (dividend.pay_out || dividend.amount).amount_formatted, date: dividend.created_at,
-              badge: ('Pending' if dividend.pending_payout?) %>
+              badge: dividend.badge %>
         <% end %>
       </div>
     <% end %>

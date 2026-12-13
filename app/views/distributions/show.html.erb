@@ -53,15 +53,20 @@
   <% else %>
     <section class="mt-10 max-w-md mx-auto">
       <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 text-center">Paid to</h2>
+      <% if @distribution.contributor_id == current_member.id && @dividends.any?(&:pending_payout?) %>
+        <p class="text-sm text-base-content/60 mb-3 text-center" data-pay-prompt>Tap each person to pay them.</p>
+      <% end %>
       <% if @dividends.empty? %>
         <%= render 'shared/empty_state', message: 'No one was paid from this distribution.' %>
       <% else %>
         <div class="flex flex-wrap justify-center gap-2">
           <% @dividends.each do |dividend| %>
-            <%= render 'shared/person_card', data_attribute: 'recipient', flex: true,
-                badge: ('Pending' if dividend.pending_payout?),
-                name: dividend.member&.display_name || 'Former member',
-                amount: (dividend.pay_out || dividend.amount).amount_formatted %>
+            <%= link_to pot_distribution_dividend_path(@pot, @distribution, dividend), class: 'rounded-2xl transition hover:opacity-80' do %>
+              <%= render 'shared/person_card', data_attribute: 'recipient', flex: true,
+                  badge: dividend.badge, badge_class: (dividend.sent? ? 'badge-info' : 'badge-warning'),
+                  name: dividend.member&.display_name || 'Former member',
+                  amount: (dividend.pay_out || dividend.amount).amount_formatted %>
+            <% end %>
           <% end %>
         </div>
       <% end %>
