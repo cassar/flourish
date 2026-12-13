@@ -1,0 +1,11 @@
+<%= link_to garden_distribution_path(distribution.garden_id, distribution), data: { distribution: true },
+    class: 'block bg-base-200 rounded-2xl px-4 py-5 text-center transition hover:bg-base-300/60' do %>
+  <p class="text-lg font-semibold tabular-nums">
+    <%= distribution.amount_formatted_without_currency %>
+    <span class="text-xs font-normal text-base-content/50">AUD</span>
+  </p>
+  <p class="text-xs text-base-content/60"><%= distribution.date_formatted %></p>
+  <% if distribution.open? %>
+    <span class="badge badge-success badge-sm mt-1">Open for claims</span>
+  <% end %>
+<% end %>

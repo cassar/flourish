@@ -51,43 +51,30 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
     assert_select '[data-person] [data-name].hidden', 4, 'names show only on hover or tap'
   end
 
-  test 'show gives each member a pot, with bees for claims' do
+  test 'show has a pot tile for each member who has contributed, with bees for claims' do
     create_open_distribution.claims.create!(member: members(:two))
-
-    get garden_path(gardens(:general))
-
-    assert_select '[data-pot]', 4
-    assert_select "#pot_#{members(:one).id} svg", 1
-    assert_select "#pot_#{members(:two).id} svg", 0, 'no pot until they contribute'
-    assert_select 'section [data-person] [data-name]', 'You'
-    assert_select "#pot_#{members(:one).id} [data-bee]", 1
-    assert_select "#pot_#{members(:one).id} a[data-contribute]", 1, 'my own pot is how I contribute'
-    assert_select "#pot_#{members(:two).id} [data-bee]", 0
-
     sign_in users(:admin)
+
     get garden_path(gardens(:general))
 
-    assert_select "#pot_#{members(:one).id} a[href=?]", garden_distribution_path(gardens(:general), 10)
+    assert_select '[data-pot]', 1
+    assert_select "a#pot_#{members(:one).id}[href=?]", garden_pot_path(gardens(:general), members(:one))
+    assert_select "#pot_#{members(:one).id} [data-bee]", 1
+    assert_select "#pot_#{members(:one).id}", text: /Open for claims/
+    assert_select "#member_#{members(:one).id} svg", 0, 'bees hover without pots'
   end
 
-  test 'my pot shows even before I contribute, as the way to contribute' do
+  test 'my bee sits in the centre on my pot, which is how I contribute' do
     get garden_path(gardens(:general))
 
-    assert_select "#pot_#{members(:one).id} a[data-contribute] svg", 1
+    assert_select 'section [data-person] [data-name]', 'You'
+    assert_select 'section a[data-contribute][href=?] svg', new_garden_contribution_path(gardens(:general)), 1
   end
 
-  test 'show lists distribution totals, newest first' do
+  test 'show has an empty state for pots' do
     get garden_path(gardens(:general))
 
-    totals = css_select('[data-distribution]').map { |tile| tile.text.squish }
-
-    assert_equal ['$0.00 AUD', '$1,234.56 AUD'], totals
-  end
-
-  test 'show has an empty state for distributions' do
-    get garden_path(gardens(:member_one_contributions))
-
-    assert_select 'p', text: 'No distributions yet.'
+    assert_select 'p', text: 'No pots yet. Contribute to plant the first one.'
   end
 
   test "can't see gardens I'm not in" do

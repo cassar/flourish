@@ -1,4 +1,4 @@
-<%# A member's pot (a Garden::Pot): a plant with a flower for each of their latest confirmed dividends, and bees for those still waiting. Links to its open distribution, if any; with contribute: true it's your own pot, which you tap to contribute. %>
+<%# A member's pot (a Garden::Pot): a plant with a flower for each of their latest confirmed dividends, and bees for those still waiting. Links to its open distribution, if any (unless link: false); with contribute: true it's your own pot, which you tap to contribute. %>
 <%
   max_shown = 5
   flower_spots = [[32, 7], [15, 21], [49, 16], [22, 11], [42, 9]]
@@ -13,9 +13,8 @@
          else garden_member_path(garden, pot.member)
          end
 %>
-<%= link_to href, data: { contribute: (true if contribute) },
-    aria: { label: contribute ? 'Contribute' : "#{pot.member.display_name}'s pot" },
-    class: "relative -mt-1 block rounded-2xl transition hover:bg-base-300/40 #{'ring-2 ring-accent ring-offset-2 ring-offset-base-100' if pot.open_distribution}" do %>
+<% classes = "relative -mt-1 block rounded-2xl transition hover:bg-base-300/40 #{'ring-2 ring-accent ring-offset-2 ring-offset-base-100' if pot.open_distribution}" %>
+<% body = capture do %>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="<%= pot.grown ? '0 0 64 64' : '0 38 64 24' %>" class="<%= svg_size %>" aria-hidden="true">
     <% if pot.grown %>
     <path d="M32 44 V22" class="stroke-primary" stroke-width="2.5" stroke-linecap="round" fill="none" />
@@ -48,4 +47,10 @@
       <% end %>
     </span>
   <% end %>
+<% end %>
+<% if local_assigns.fetch(:link, true) %>
+  <%= link_to body, href, data: { contribute: (true if contribute) },
+      aria: { label: contribute ? 'Contribute' : "#{pot.member.display_name}'s pot" }, class: classes %>
+<% else %>
+  <%= tag.div body, class: classes %>
 <% end %>

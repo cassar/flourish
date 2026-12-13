@@ -1,0 +1,22 @@
+<%= turbo_stream_from @garden %>
+<%= render 'shared/app_header' %>
+
+<div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
+  <%= render 'shared/back_link', path: garden_path(@garden), label: @garden.display_name %>
+
+  <section class="bg-base-200 rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center max-w-md mx-auto">
+    <%= render 'gardens/plant', garden: @garden, pot: @pot, size: :huge, link: false %>
+    <h1 class="mt-4 text-2xl font-semibold"><%= @member == current_member ? 'Your pot' : "#{@member.display_name}'s pot" %></h1>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 px-2">Distributions</h2>
+    <% if @distributions.empty? %>
+      <%= render 'shared/empty_state', message: 'No distributions yet.' %>
+    <% else %>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
+        <%= render partial: 'distributions/tile', collection: @distributions, as: :distribution %>
+      </div>
+    <% end %>
+  </section>
+</div>

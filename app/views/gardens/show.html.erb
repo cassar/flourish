@@ -2,9 +2,9 @@
 <%= render 'shared/app_header' %>
 
 <%
-  # Your pot sits in the centre of the square stage; everyone else's is placed
-  # evenly on a circle around it (percentages of the stage). Larger gardens
-  # alternate between two rings so neighbouring pots don't collide.
+  # Your bee and pot sit in the centre of the square stage; everyone else's bee
+  # is placed evenly on a circle around it (percentages of the stage). Larger
+  # gardens alternate between two rings so neighbouring bees don't collide.
   mine, others = @pots.partition { |pot| pot.member == current_member }
   large = others.size > 10
   positions = others.each_index.map do |i|
@@ -27,31 +27,30 @@
     <section class="w-full mb-4 sm:mb-0 sm:w-56 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bg-base-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
       <h1 class="sr-only"><%= @garden.display_name %></h1>
       <% mine.each do |pot| %>
-        <%= render 'gardens/pot', garden: @garden, pot:, index: 0, size: :large, label: 'You', contribute: true %>
+        <%= render 'gardens/bee', garden: @garden, pot:, index: 0, size: :large, label: 'You', contribute: true %>
       <% end %>
     </section>
 
     <% others.zip(positions).each_with_index do |(pot, (x, y)), index| %>
       <div class="sm:absolute sm:left-(--x) sm:top-(--y) sm:-translate-x-1/2 sm:-translate-y-1/2" style="--x: <%= x %>%; --y: <%= y %>%">
-        <%= render 'gardens/pot', garden: @garden, pot:, index:, size: (large ? :small : :large) %>
+        <%= render 'gardens/bee', garden: @garden, pot:, index:, size: (large ? :small : :large) %>
       </div>
     <% end %>
   </div>
 
   <section class="mt-12">
-    <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 px-2">Distributions</h2>
-    <% if @distributions.empty? %>
-      <%= render 'shared/empty_state', message: 'No distributions yet.' %>
+    <h2 class="text-xs uppercase tracking-widest text-base-content/50 font-medium mb-3 px-2">Pots</h2>
+    <% grown = @pots.select(&:grown) %>
+    <% if grown.empty? %>
+      <%= render 'shared/empty_state', message: 'No pots yet. Contribute to plant the first one.' %>
     <% else %>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-        <% @distributions.each do |distribution| %>
-          <%= link_to garden_distribution_path(@garden, distribution), data: { distribution: true },
-              class: 'block bg-base-200 rounded-2xl px-4 py-5 text-center transition hover:bg-base-300/60' do %>
-            <p class="text-lg font-semibold tabular-nums">
-              <%= distribution.amount_formatted_without_currency %>
-              <span class="text-xs font-normal text-base-content/50">AUD</span>
-            </p>
-            <% if distribution.open? %>
+        <% grown.each do |pot| %>
+          <%= link_to garden_pot_path(@garden, pot.member), id: "pot_#{pot.member.id}", data: { pot: true },
+              class: 'flex flex-col items-center bg-base-200 rounded-2xl px-4 pt-4 pb-3 text-center transition hover:bg-base-300/60' do %>
+            <%= render 'gardens/plant', garden: @garden, pot:, size: :large, link: false %>
+            <p class="mt-1 text-sm font-medium"><%= pot.member == current_member ? 'Your pot' : pot.member.display_name %></p>
+            <% if pot.open_distribution %>
               <span class="badge badge-success badge-sm mt-1">Open for claims</span>
             <% end %>
           <% end %>

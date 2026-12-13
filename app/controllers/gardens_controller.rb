@@ -11,7 +11,6 @@ class GardensController < ApplicationController
   def show
     @garden = current_member.gardens.find(params.expect(:id))
     @pots = @garden.pots
-    @distributions = @garden.distributions.order(number: :desc)
   end
 
   def create

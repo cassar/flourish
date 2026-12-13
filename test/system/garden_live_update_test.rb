@@ -10,14 +10,14 @@ class GardenLiveUpdateTest < ApplicationSystemTestCase
 
     visit garden_path(garden)
 
-    assert_selector "#pot_#{member.id}"
+    assert_selector "#member_#{member.id}"
     assert_selector '[data-person]', count: 4
 
     perform_enqueued_jobs do
       membership.destroy!
     end
 
-    assert_no_selector "#pot_#{member.id}"
+    assert_no_selector "#member_#{member.id}"
     assert_selector '[data-person]', count: 3
   end
 
@@ -27,7 +27,7 @@ class GardenLiveUpdateTest < ApplicationSystemTestCase
     sign_in_as users(:one)
     visit garden_path(gardens(:general))
 
-    bee = find("#pot_#{members(:two).id} [data-person]")
+    bee = find("#member_#{members(:two).id} [data-person]")
 
     assert_no_text "Member #{members(:two).id}"
     bee.send_keys(:shift)

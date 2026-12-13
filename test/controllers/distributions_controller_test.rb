@@ -74,10 +74,10 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test 'garden page tiles link to the distribution' do
-    get garden_path(gardens(:general))
+  test "pot page tiles link to the contributor's distributions" do
+    get garden_pot_path(gardens(:general), members(:one))
 
-    assert_select 'a[data-distribution][href=?]', garden_distribution_path(gardens(:general), distributions(:one))
+    assert_select 'a[data-distribution][href=?]', garden_distribution_path(gardens(:general), distributions(:two))
   end
 
   test 'an open distribution lets other members claim and lists who has' do

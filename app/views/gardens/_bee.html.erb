@@ -1,5 +1,5 @@
-<%# One member's bee, hovering above their pot (a Garden::Pot) once they've contributed. Your own pot is always shown, as the way to contribute. %>
-<%= tag.div id: "pot_#{pot.member.id}", data: { pot: true }, class: 'flex flex-col items-center' do %>
+<%# One member's bee, hovering in the garden. Yours sits above your own pot (a Garden::Pot), which you tap to contribute. %>
+<%= tag.div id: "member_#{pot.member.id}", data: { bee_member: true }, class: 'flex flex-col items-center' do %>
   <%# The name shows when the bee is hovered, or tapped once on a touch screen (see application.js). %>
   <%= link_to garden_member_path(garden, pot.member), data: { person: true },
       aria: { label: local_assigns.fetch(:label, pot.member.display_name) },
@@ -11,7 +11,5 @@
 
   <% if local_assigns[:contribute] %>
     <%= render 'gardens/plant', garden:, pot:, size: :centre, contribute: true %>
-  <% elsif pot.grown %>
-    <%= render 'gardens/plant', garden:, pot:, size: %>
   <% end %>
 <% end %>
