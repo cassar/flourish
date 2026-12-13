@@ -47,7 +47,8 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal 4, people.size
     assert_includes people, 'Luke'
-    assert_includes people, "Member #{members(:one).id}"
+    assert_equal 'Your pot', people.first, 'my own pot sits in the centre'
+    assert_select 'section [data-person]', 'Your pot'
     assert_includes people, "Member #{members(:two).id}"
   end
 

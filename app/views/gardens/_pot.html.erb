@@ -8,9 +8,9 @@
 %>
 <%= tag.div id: "pot_#{pot.member.id}", data: { pot: true }, class: 'flex flex-col items-center' do %>
   <%= link_to garden_member_path(garden, pot.member), data: { person: true },
-      class: "animate-hover motion-reduce:animate-none rounded-full bg-base-200 shadow-sm whitespace-nowrap font-medium transition hover:bg-base-300/60 before:content-['🐝'] before:mr-1 #{size == :small ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'}",
+      class: "animate-hover motion-reduce:animate-none rounded-full #{local_assigns[:label] ? 'bg-base-100' : 'bg-base-200'} shadow-sm whitespace-nowrap font-medium transition hover:bg-base-300/60 before:content-['🐝'] before:mr-1 #{size == :small ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'}",
       style: "animation-delay: -#{(index * 0.45) % 3.2}s" do %>
-    <%= pot.member.display_name %>
+    <%= local_assigns.fetch(:label, pot.member.display_name) %>
   <% end %>
 
   <%= link_to (pot.open_distribution ? garden_distribution_path(garden, pot.open_distribution) : garden_member_path(garden, pot.member)),

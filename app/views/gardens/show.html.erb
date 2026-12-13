@@ -2,13 +2,14 @@
 <%= render 'shared/app_header' %>
 
 <%
-  # The garden's details sit in the centre of the square stage; each member's
-  # pot is placed evenly on a circle around it (percentages of the stage).
-  # Larger gardens alternate between two rings so neighbouring pots don't collide.
+  # Your pot sits in the centre of the square stage; everyone else's is placed
+  # evenly on a circle around it (percentages of the stage). Larger gardens
+  # alternate between two rings so neighbouring pots don't collide.
   count = @pots.size
-  large = count > 10
-  positions = @pots.each_index.map do |i|
-    angle = (-90 + (360.0 * i / count)) * Math::PI / 180
+  mine, others = @pots.partition { |pot| pot.member == current_member }
+  large = others.size > 10
+  positions = others.each_index.map do |i|
+    angle = (-90 + (360.0 * i / others.size)) * Math::PI / 180
     radius = large && i.odd? ? 27 : 40
     [(50 + (radius * Math.cos(angle))).round(2), (50 + (radius * Math.sin(angle))).round(2)]
   end
@@ -24,15 +25,18 @@
   </div>
 
   <div class="flex flex-wrap items-end justify-center gap-4 sm:block sm:relative sm:aspect-square sm:mx-auto <%= large ? 'sm:max-w-3xl' : 'sm:max-w-2xl' %>">
-    <section class="w-full mb-4 sm:mb-0 sm:w-52 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bg-base-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
+    <section class="w-full mb-4 sm:mb-0 sm:w-56 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bg-base-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
       <h1 class="sr-only"><%= @garden.display_name %></h1>
       <%= link_to 'Contribute', new_garden_contribution_path(@garden), data: { contribute: true },
-          class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-2' %>
-      <p class="text-sm text-base-content/60"><%= pluralize(count, 'person', plural: 'people') %></p>
+          class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-3' %>
+      <% mine.each do |pot| %>
+        <%= render 'gardens/pot', garden: @garden, pot:, index: 0, size: :large, label: 'Your pot' %>
+      <% end %>
+      <p class="mt-2 text-sm text-base-content/60"><%= pluralize(count, 'person', plural: 'people') %></p>
       <p class="mt-2 text-xs text-base-content/50">🐝 waiting on a share · 🌸 paid and received</p>
     </section>
 
-    <% @pots.zip(positions).each_with_index do |(pot, (x, y)), index| %>
+    <% others.zip(positions).each_with_index do |(pot, (x, y)), index| %>
       <div class="sm:absolute sm:left-(--x) sm:top-(--y) sm:-translate-x-1/2 sm:-translate-y-1/2" style="--x: <%= x %>%; --y: <%= y %>%">
         <%= render 'gardens/pot', garden: @garden, pot:, index:, size: (large ? :small : :large) %>
       </div>
