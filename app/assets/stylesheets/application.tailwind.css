@@ -40,3 +40,19 @@
   --depth: 1;
   --noise: 0;
 }
+
+/* Garden: bees bob gently; flowers open when they first appear. */
+@theme {
+  --animate-hover: hover 3.2s ease-in-out infinite;
+  --animate-bloom: bloom 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes hover {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes bloom {
+    from { transform: scale(0) rotate(-45deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+}

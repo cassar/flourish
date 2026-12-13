@@ -51,6 +51,17 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
     assert_includes people, "Member #{members(:two).id}"
   end
 
+  test 'show gives each member a pot, with bees for claims' do
+    create_open_distribution.claims.create!(member: members(:two))
+
+    get garden_path(gardens(:general))
+
+    assert_select '[data-pot]', 4
+    assert_select "#pot_#{members(:one).id} [data-bee]", 1
+    assert_select "#pot_#{members(:one).id} a[href=?]", garden_distribution_path(gardens(:general), 10)
+    assert_select "#pot_#{members(:two).id} [data-bee]", 0
+  end
+
   test 'show lists distribution totals, newest first' do
     get garden_path(gardens(:general))
 

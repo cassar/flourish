@@ -6,6 +6,11 @@ class Garden < ApplicationRecord
 
   broadcasts_refreshes
 
+  # Each member's pot of contributions, with its bees and flowers (see Garden::Pots).
+  def pots
+    Pots.new(self).to_a
+  end
+
   # Deliberately ignores the unused `name` column ahead of the pending redesign.
   def display_name
     "Garden #{id}"
