@@ -1,5 +1,5 @@
 class Distribution < ApplicationRecord
-  belongs_to :pot, touch: true
+  belongs_to :garden, touch: true
 
   has_many :amounts, dependent: :destroy
   has_many :dividends, through: :amounts
@@ -12,7 +12,7 @@ class Distribution < ApplicationRecord
   # How long members have to claim a share before a distribution closes.
   CLAIM_WINDOW = 1.day
 
-  validates :number, uniqueness: { scope: :pot_id }, presence: true
+  validates :number, uniqueness: { scope: :garden_id }, presence: true
 
   before_validation(on: :create) { self.closes_at ||= Time.current + CLAIM_WINDOW }
 
@@ -36,9 +36,9 @@ class Distribution < ApplicationRecord
     contribution&.member_id
   end
 
-  # Everyone in the pot who can receive a dividend from this distribution.
+  # Everyone in the garden who can receive a dividend from this distribution.
   def recipients
-    pot.members.where.not(id: contributor_id)
+    garden.members.where.not(id: contributor_id)
   end
 
   def open?
@@ -58,7 +58,7 @@ class Distribution < ApplicationRecord
       next false unless mark_closed == 1
 
       # mark_closed updates the row directly, skipping callbacks, so touch to
-      # broadcast the refresh ourselves (and reach the pot's page, via touch: true).
+      # broadcast the refresh ourselves (and reach the garden's page, via touch: true).
       touch # rubocop:disable Rails/SkipsModelValidations
       issue_dividends
       true

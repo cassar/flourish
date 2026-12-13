@@ -6,8 +6,8 @@ class Member < ApplicationRecord
   has_many :notification_preferences, dependent: :destroy
   has_many :claims, dependent: :destroy
 
-  has_many :pot_memberships, dependent: :destroy
-  has_many :pots, through: :pot_memberships
+  has_many :garden_memberships, dependent: :destroy
+  has_many :gardens, through: :garden_memberships
 
   accepts_nested_attributes_for :notification_preferences
 

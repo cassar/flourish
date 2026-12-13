@@ -3,7 +3,7 @@ require 'test_helper'
 class ClaimTest < ActiveSupport::TestCase
   setup { @distribution = create_open_distribution }
 
-  test 'a pot member can claim an open distribution' do
+  test 'a garden member can claim an open distribution' do
     assert Claim.create!(distribution: @distribution, member: members(:two))
   end
 
@@ -30,7 +30,7 @@ class ClaimTest < ActiveSupport::TestCase
     assert_includes claim.errors[:member], "can't claim from this distribution"
   end
 
-  test 'someone outside the pot cannot claim' do
+  test 'someone outside the garden cannot claim' do
     claim = Claim.new(distribution: @distribution, member: members(:has_paypalme_handle))
 
     assert_not claim.valid?

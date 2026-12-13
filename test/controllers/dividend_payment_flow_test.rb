@@ -4,10 +4,10 @@ require 'test_helper'
 # then the recipient confirms it arrived.
 class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
   setup do
-    @pot = pots(:general)
-    @distribution = @pot.distributions.create!(number: 10, amount_in_base_units: 5_000)
-    @pot.contributions.create!(member: members(:one), distribution: @distribution,
-                               amount_in_base_units: 5_000, currency: 'AUD')
+    @garden = gardens(:general)
+    @distribution = @garden.distributions.create!(number: 10, amount_in_base_units: 5_000)
+    @garden.contributions.create!(member: members(:one), distribution: @distribution,
+                                  amount_in_base_units: 5_000, currency: 'AUD')
     @distribution.claims.create!(member: members(:admin))
     @distribution.close!
     @dividend = @distribution.dividends.sole
@@ -50,7 +50,7 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
     sign_in users(:one)
 
     assert_difference -> { PayOut.count } => 1 do
-      post pot_distribution_dividend_payment_path(@pot, @distribution, @dividend)
+      post garden_distribution_dividend_payment_path(@garden, @distribution, @dividend)
     end
 
     assert_predicate @dividend.reload, :sent?
@@ -61,7 +61,7 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
 
   test 'only the contributor can mark it paid, and only once' do
     sign_in users(:admin)
-    post pot_distribution_dividend_payment_path(@pot, @distribution, @dividend)
+    post garden_distribution_dividend_payment_path(@garden, @distribution, @dividend)
 
     assert_predicate @dividend.reload, :pending_payout?
     assert_equal 'Only the contributor can mark a pending dividend as paid.', flash[:alert]
@@ -70,7 +70,7 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
     sign_in users(:one)
 
     assert_no_difference -> { PayOut.count } do
-      post pot_distribution_dividend_payment_path(@pot, @distribution, @dividend)
+      post garden_distribution_dividend_payment_path(@garden, @distribution, @dividend)
     end
     assert_equal 'Only the contributor can mark a pending dividend as paid.', flash[:alert]
   end
@@ -90,7 +90,7 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
     @dividend.mark_sent!
     sign_in users(:admin)
 
-    post pot_distribution_dividend_receipt_path(@pot, @distribution, @dividend)
+    post garden_distribution_dividend_receipt_path(@garden, @distribution, @dividend)
 
     assert_predicate @dividend.reload, :paid_out?
     assert_redirected_to dividend_path
@@ -103,14 +103,14 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
 
   test 'only the recipient can confirm receipt, and only once it is sent' do
     sign_in users(:admin)
-    post pot_distribution_dividend_receipt_path(@pot, @distribution, @dividend)
+    post garden_distribution_dividend_receipt_path(@garden, @distribution, @dividend)
 
     assert_predicate @dividend.reload, :pending_payout?
     assert_equal 'Only the recipient can confirm a dividend that has been sent.', flash[:alert]
 
     @dividend.mark_sent!
     sign_in users(:one)
-    post pot_distribution_dividend_receipt_path(@pot, @distribution, @dividend)
+    post garden_distribution_dividend_receipt_path(@garden, @distribution, @dividend)
 
     assert_predicate @dividend.reload, :sent?
   end
@@ -118,6 +118,6 @@ class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
   private
 
   def dividend_path
-    pot_distribution_dividend_path(@pot, @distribution, @dividend)
+    garden_distribution_dividend_path(@garden, @distribution, @dividend)
   end
 end

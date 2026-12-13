@@ -11,7 +11,7 @@
 %>
 
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
-  <%= render 'shared/back_link', path: pot_distribution_path(@pot, @distribution), label: "Distribution #{@distribution.name}" %>
+  <%= render 'shared/back_link', path: garden_distribution_path(@garden, @distribution), label: "Distribution #{@distribution.name}" %>
 
   <section class="bg-base-200 rounded-3xl p-8 sm:p-10 flex flex-col items-center text-center max-w-md mx-auto">
     <h1 class="text-sm uppercase tracking-widest text-base-content/50 font-medium">
@@ -42,7 +42,7 @@
           <dd class="font-medium select-all">Flourish <%= @distribution.name %></dd>
         </dl>
         <p class="text-sm text-base-content/60">Send it from your banking app, then confirm here.</p>
-        <%= button_to "I've paid #{recipient_name}", pot_distribution_dividend_payment_path(@pot, @distribution, @dividend),
+        <%= button_to "I've paid #{recipient_name}", garden_distribution_dividend_payment_path(@garden, @distribution, @dividend),
             class: 'btn btn-primary rounded-2xl w-full',
             form: { data: { turbo_confirm: "Confirm you've sent #{amount} to #{recipient_name}?", confirm_button: "I've paid" } } %>
       <% else %>
@@ -55,7 +55,7 @@
         <%= contributor_name %> says they've sent <span class="font-medium"><%= amount %></span>
         to your PayID <span class="font-medium whitespace-nowrap"><%= current_member.payid %></span>.
       </p>
-      <%= button_to 'Yes, I received it', pot_distribution_dividend_receipt_path(@pot, @distribution, @dividend),
+      <%= button_to 'Yes, I received it', garden_distribution_dividend_receipt_path(@garden, @distribution, @dividend),
           class: 'btn btn-primary rounded-2xl w-full',
           form: { data: { turbo_confirm: "Confirm #{amount} arrived in your account?", confirm_button: 'Received' } } %>
 

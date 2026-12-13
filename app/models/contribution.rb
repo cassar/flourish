@@ -1,7 +1,7 @@
 class Contribution < ApplicationRecord
   belongs_to :member, touch: true
   belongs_to :distribution, optional: true
-  belongs_to :pot
+  belongs_to :garden
 
   include MonetaryTransaction
 

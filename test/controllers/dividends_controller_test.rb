@@ -2,10 +2,10 @@ require 'test_helper'
 
 class DividendsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @pot = pots(:general)
-    @distribution = @pot.distributions.create!(number: 10, amount_in_base_units: 5_000)
-    @pot.contributions.create!(member: members(:one), distribution: @distribution,
-                               amount_in_base_units: 5_000, currency: 'AUD')
+    @garden = gardens(:general)
+    @distribution = @garden.distributions.create!(number: 10, amount_in_base_units: 5_000)
+    @garden.contributions.create!(member: members(:one), distribution: @distribution,
+                                  amount_in_base_units: 5_000, currency: 'AUD')
     @distribution.claims.create!(member: members(:admin))
     @distribution.close!
     @dividend = @distribution.dividends.sole
@@ -16,7 +16,7 @@ class DividendsControllerTest < ActionDispatch::IntegrationTest
     assert_requires_sign_in { get dividend_path }
   end
 
-  test 'other pot members can see the status but not act' do
+  test 'other garden members can see the status but not act' do
     users(:two).confirm
     sign_in users(:two)
 
@@ -29,7 +29,7 @@ class DividendsControllerTest < ActionDispatch::IntegrationTest
   test 'dividends from another distribution are not found' do
     sign_in users(:one)
 
-    get pot_distribution_dividend_path(@pot, distributions(:one), @dividend)
+    get garden_distribution_dividend_path(@garden, distributions(:one), @dividend)
 
     assert_response :not_found
   end
@@ -37,7 +37,7 @@ class DividendsControllerTest < ActionDispatch::IntegrationTest
   test 'a dividend from a distribution with no contribution still shows' do
     sign_in users(:one)
 
-    get pot_distribution_dividend_path(@pot, distributions(:one), dividends(:one))
+    get garden_distribution_dividend_path(@garden, distributions(:one), dividends(:one))
 
     assert_response :success
     assert_select '[data-dividend-status]', text: /Waiting for The contributor to pay/
@@ -46,6 +46,6 @@ class DividendsControllerTest < ActionDispatch::IntegrationTest
   private
 
   def dividend_path
-    pot_distribution_dividend_path(@pot, @distribution, @dividend)
+    garden_distribution_dividend_path(@garden, @distribution, @dividend)
   end
 end

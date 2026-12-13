@@ -1,8 +1,8 @@
 en:
   controllers:
-    pots:
+    gardens:
       create:
-        success: "Pot created."
+        success: "Garden created."
     contributions:
       create:
         success: "Thanks! Distribution %{name} has been created."
@@ -23,7 +23,7 @@ en:
     payids:
       update:
         success: "PayID saved."
-    pot_memberships:
+    garden_memberships:
       destroy:
         success: "You left %{name}."
 

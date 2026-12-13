@@ -4,12 +4,12 @@ class DistributionLiveUpdateTest < ApplicationSystemTestCase
   test 'a pending payout becomes paid without reloading the page' do
     sign_in_as users(:one)
 
-    pot = pots(:general)
+    garden = gardens(:general)
     distribution = distributions(:one)
     dividend = dividends(:pending_payout_two)
     recipient_name = dividend.member.display_name
 
-    visit pot_distribution_path(pot, distribution)
+    visit garden_distribution_path(garden, distribution)
 
     within(:xpath, "//div[@data-recipient='true'][contains(., '#{recipient_name}')]") do
       assert_text 'Pending'

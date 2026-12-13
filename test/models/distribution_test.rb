@@ -61,7 +61,7 @@ class DistributionTest < ActiveSupport::TestCase
 
   test 'logs activity after creation' do
     assert_difference 'ActivityLog.count' do
-      Distribution.create!(number: 999, pot: pots(:general))
+      Distribution.create!(number: 999, garden: gardens(:general))
     end
 
     assert_equal 'Distribution #999 created', ActivityLog.last.message
@@ -75,7 +75,7 @@ class DistributionTest < ActiveSupport::TestCase
     assert_nil distributions(:one).contributor_id
   end
 
-  test 'recipients are everyone in the pot except the contributor' do
+  test 'recipients are everyone in the garden except the contributor' do
     recipients = distributions(:two).recipients
 
     assert_includes recipients, members(:admin)
@@ -93,7 +93,7 @@ class DistributionTest < ActiveSupport::TestCase
 
   test 'closes a day after it is created unless told otherwise' do
     freeze_time do
-      distribution = Distribution.create!(number: 999, pot: pots(:general))
+      distribution = Distribution.create!(number: 999, garden: gardens(:general))
 
       assert_equal 1.day.from_now, distribution.closes_at
       assert_predicate distribution, :open?
@@ -101,8 +101,8 @@ class DistributionTest < ActiveSupport::TestCase
   end
 
   test 'due is open distributions past their closing time' do
-    due = Distribution.create!(number: 998, pot: pots(:general), closes_at: 1.minute.ago)
-    Distribution.create!(number: 999, pot: pots(:general))
+    due = Distribution.create!(number: 998, garden: gardens(:general), closes_at: 1.minute.ago)
+    Distribution.create!(number: 999, garden: gardens(:general))
 
     assert_equal [due], Distribution.due.to_a
   end

@@ -4,11 +4,11 @@ class MemberLiveUpdateTest < ApplicationSystemTestCase
   test "a member's pending payout becomes paid without reloading the page" do
     sign_in_as users(:one)
 
-    pot = pots(:general)
+    garden = gardens(:general)
     member = members(:two)
     dividend = dividends(:pending_payout_two)
 
-    visit pot_member_path(pot, member)
+    visit garden_member_path(garden, member)
 
     within("[data-dividend='true']") do
       assert_text 'Pending'

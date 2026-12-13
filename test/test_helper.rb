@@ -49,9 +49,9 @@ module ActiveSupport
     end
 
     def create_open_distribution(cents: 1_000)
-      distribution = pots(:general).distributions.create!(number: 10, amount_in_base_units: cents)
-      pots(:general).contributions.create!(member: members(:one), distribution:,
-                                           amount_in_base_units: [cents, 1].max, currency: 'AUD')
+      distribution = gardens(:general).distributions.create!(number: 10, amount_in_base_units: cents)
+      gardens(:general).contributions.create!(member: members(:one), distribution:,
+                                              amount_in_base_units: [cents, 1].max, currency: 'AUD')
       distribution
     end
 

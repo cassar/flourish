@@ -21,24 +21,24 @@ test_member = seed_user('test@flourish.test', 'Test')
 puts 'Making some people'
 people = %w[Ava Ben Chloe Dan Eve Finn Grace Hugo].map { |name| seed_user("#{name.downcase}@flourish.test", name) }
 
-puts 'Making some pots'
-if test_member.pots.none?
+puts 'Making some gardens'
+if test_member.gardens.none?
   [people.first(3), people.first(6), people.last(2), people].each do |others|
-    pot = Pot.create!
-    [test_member, *others].each { |member| pot.pot_memberships.create!(member:) }
+    garden = Garden.create!
+    [test_member, *others].each { |member| garden.garden_memberships.create!(member:) }
   end
 end
 
 puts 'Making some distributions'
-test_member.pots.order(:id).each_with_index do |pot, index|
-  next if pot.distributions.any?
+test_member.gardens.order(:id).each_with_index do |garden, index|
+  next if garden.distributions.any?
 
-  members = pot.members.order(:id).to_a
+  members = garden.members.order(:id).to_a
   [12_000, 4_550, 25_000, 800].first(index + 1).each.with_index(1) do |cents, number|
-    distribution = pot.distributions.create!(number:, amount_in_base_units: cents, closed_at: Time.current)
+    distribution = garden.distributions.create!(number:, amount_in_base_units: cents, closed_at: Time.current)
 
     # Each distribution pays out one member's contribution; they take turns.
-    distribution.create_contribution!(pot:, member: members[(number - 1) % members.size],
+    distribution.create_contribution!(garden:, member: members[(number - 1) % members.size],
                                       amount_in_base_units: cents,
                                       transaction_identifier: "seed-contribution-#{distribution.id}")
 

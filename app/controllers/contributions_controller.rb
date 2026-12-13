@@ -2,7 +2,7 @@ class ContributionsController < ApplicationController
   # Dollars with up to two decimal places, e.g. "25", "25.5" or "1,000.00".
   AMOUNT_FORMAT = /\A\d{1,7}(\.\d{1,2})?\z/
 
-  before_action :set_pot
+  before_action :set_garden
 
   def new; end
 
@@ -17,7 +17,7 @@ class ContributionsController < ApplicationController
 
     distribution = create_distribution_with_contribution(cents)
 
-    redirect_to pot_distribution_path(@pot, distribution),
+    redirect_to garden_distribution_path(@garden, distribution),
                 notice: t('controllers.contributions.create.success', name: distribution.name)
   end
 
@@ -33,12 +33,12 @@ class ContributionsController < ApplicationController
   # Each contribution gets a distribution of its own, which pays it out.
   def create_distribution_with_contribution(cents)
     Distribution.transaction do
-      distribution = @pot.distributions.create!(
-        number: @pot.distributions.maximum(:number).to_i + 1,
+      distribution = @garden.distributions.create!(
+        number: @garden.distributions.maximum(:number).to_i + 1,
         amount_in_base_units: cents
       )
-      @pot.contributions.create!(member: current_member, distribution:,
-                                 amount_in_base_units: cents, currency: 'AUD')
+      @garden.contributions.create!(member: current_member, distribution:,
+                                    amount_in_base_units: cents, currency: 'AUD')
       distribution
     end
   end

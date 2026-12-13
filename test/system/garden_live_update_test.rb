@@ -1,14 +1,14 @@
 require 'application_system_test_case'
 
-class PotLiveUpdateTest < ApplicationSystemTestCase
-  test "a pot's member list updates when someone leaves without reloading the page" do
+class GardenLiveUpdateTest < ApplicationSystemTestCase
+  test "a garden's member list updates when someone leaves without reloading the page" do
     sign_in_as users(:one)
 
-    pot = pots(:general)
-    membership = pot_memberships(:general_active)
+    garden = gardens(:general)
+    membership = garden_memberships(:general_active)
     member = members(:active)
 
-    visit pot_path(pot)
+    visit garden_path(garden)
 
     assert_text member.display_name
     assert_text '4 people'

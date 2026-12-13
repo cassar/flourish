@@ -12,7 +12,7 @@
   <p class="text-sm font-semibold tabular-nums"><%= amount %></p>
 <% end %>
 <% if distribution %>
-  <%= link_to content, pot_distribution_path(distribution.pot_id, distribution),
+  <%= link_to content, garden_distribution_path(distribution.garden_id, distribution),
       data: { data_attribute => true }, class: "#{classes} transition hover:bg-base-300/60" %>
 <% else %>
   <%= tag.div content, data: { data_attribute => true }, class: classes %>

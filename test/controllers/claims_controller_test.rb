@@ -2,7 +2,7 @@ require 'test_helper'
 
 class ClaimsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @pot = pots(:general)
+    @garden = gardens(:general)
     @distribution = create_open_distribution
     sign_in users(:admin)
   end
@@ -10,16 +10,16 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
   test 'requires sign in' do
     sign_out :user
 
-    assert_requires_sign_in { post pot_distribution_claim_path(@pot, @distribution) }
+    assert_requires_sign_in { post garden_distribution_claim_path(@garden, @distribution) }
   end
 
   test 'create claims a share for the current member' do
     assert_difference -> { @distribution.claims.count } => 1 do
-      post pot_distribution_claim_path(@pot, @distribution)
+      post garden_distribution_claim_path(@garden, @distribution)
     end
 
     assert @distribution.claimed_by?(members(:admin))
-    assert_redirected_to pot_distribution_path(@pot, @distribution)
+    assert_redirected_to garden_distribution_path(@garden, @distribution)
     assert_equal 'Claimed. Your share is issued when it closes.', flash[:notice]
   end
 
@@ -27,10 +27,10 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
     sign_in users(:one)
 
     assert_no_difference -> { Claim.count } do
-      post pot_distribution_claim_path(@pot, @distribution)
+      post garden_distribution_claim_path(@garden, @distribution)
     end
 
-    assert_redirected_to pot_distribution_path(@pot, @distribution)
+    assert_redirected_to garden_distribution_path(@garden, @distribution)
     assert_equal "Member can't claim from this distribution", flash[:alert]
   end
 
@@ -38,7 +38,7 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
     @distribution.claims.create!(member: members(:admin))
 
     assert_difference -> { @distribution.claims.count } => -1 do
-      delete pot_distribution_claim_path(@pot, @distribution)
+      delete garden_distribution_claim_path(@garden, @distribution)
     end
 
     assert_equal 'Claim withdrawn.', flash[:notice]
@@ -49,19 +49,19 @@ class ClaimsControllerTest < ActionDispatch::IntegrationTest
     @distribution.close!
 
     assert_no_difference -> { Claim.count } do
-      delete pot_distribution_claim_path(@pot, @distribution)
+      delete garden_distribution_claim_path(@garden, @distribution)
     end
 
-    assert_redirected_to pot_distribution_path(@pot, @distribution)
+    assert_redirected_to garden_distribution_path(@garden, @distribution)
     assert_equal 'This distribution has closed.', flash[:alert]
   end
 
-  test 'cannot claim in a pot the member is not in' do
+  test 'cannot claim in a garden the member is not in' do
     sign_in users(:one)
-    pot = pots(:member_two_contributions)
-    distribution = pot.distributions.create!(number: 1, amount_in_base_units: 1_000)
+    garden = gardens(:member_two_contributions)
+    distribution = garden.distributions.create!(number: 1, amount_in_base_units: 1_000)
 
-    post pot_distribution_claim_path(pot, distribution)
+    post garden_distribution_claim_path(garden, distribution)
 
     assert_response :not_found
   end

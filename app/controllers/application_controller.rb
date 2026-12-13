@@ -6,14 +6,14 @@ class ApplicationController < ActionController::Base
   protected
 
   def after_sign_in_path_for(_resource)
-    pots_path
+    gardens_path
   end
 
   def current_member
     current_user.member
   end
 
-  def set_pot
-    @pot = current_member.pots.find(params.expect(:pot_id))
+  def set_garden
+    @garden = current_member.gardens.find(params.expect(:garden_id))
   end
 end

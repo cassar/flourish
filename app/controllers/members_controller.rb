@@ -1,8 +1,8 @@
 class MembersController < ApplicationController
-  before_action :set_pot
+  before_action :set_garden
 
   def show
-    @membership = @pot.pot_memberships.find_by!(member_id: params.expect(:id))
+    @membership = @garden.garden_memberships.find_by!(member_id: params.expect(:id))
     @member = @membership.member
     load_activity
   end
@@ -10,7 +10,7 @@ class MembersController < ApplicationController
   private
 
   def load_activity
-    @contributions = @member.contributions.where(pot: @pot).includes(:distribution).order(created_at: :desc)
-    @dividends = @member.dividends.in_pot(@pot).includes(:pay_out, amount: :distribution).order(created_at: :desc)
+    @contributions = @member.contributions.where(garden: @garden).includes(:distribution).order(created_at: :desc)
+    @dividends = @member.dividends.in_garden(@garden).includes(:pay_out, amount: :distribution).order(created_at: :desc)
   end
 end

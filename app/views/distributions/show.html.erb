@@ -2,7 +2,7 @@
 <%= render 'shared/app_header' %>
 
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
-  <%= render 'shared/back_link', path: pot_path(@pot), label: @pot.display_name %>
+  <%= render 'shared/back_link', path: garden_path(@garden), label: @garden.display_name %>
 
   <% if (contribution = @distribution.contribution) %>
     <section class="mb-6 flex flex-col items-center">
@@ -32,10 +32,10 @@
       <% if @distribution.contributor_id == current_member.id %>
         <p class="text-sm text-base-content/60 mb-4">This is your contribution. You'll pay out whoever claims.</p>
       <% elsif @distribution.claimed_by?(current_member) %>
-        <%= button_to 'Withdraw claim', pot_distribution_claim_path(@pot, @distribution), method: :delete,
+        <%= button_to 'Withdraw claim', garden_distribution_claim_path(@garden, @distribution), method: :delete,
             class: 'btn btn-ghost btn-sm rounded-xl text-base-content/60 mb-4' %>
       <% else %>
-        <%= button_to 'Claim a share', pot_distribution_claim_path(@pot, @distribution),
+        <%= button_to 'Claim a share', garden_distribution_claim_path(@garden, @distribution),
             class: 'btn btn-primary rounded-2xl px-6 mb-4' %>
       <% end %>
 
@@ -61,7 +61,7 @@
       <% else %>
         <div class="flex flex-wrap justify-center gap-2">
           <% @dividends.each do |dividend| %>
-            <%= link_to pot_distribution_dividend_path(@pot, @distribution, dividend), class: 'rounded-2xl transition hover:opacity-80' do %>
+            <%= link_to garden_distribution_dividend_path(@garden, @distribution, dividend), class: 'rounded-2xl transition hover:opacity-80' do %>
               <%= render 'shared/person_card', data_attribute: 'recipient', flex: true,
                   badge: dividend.badge, badge_class: (dividend.sent? ? 'badge-info' : 'badge-warning'),
                   name: dividend.member&.display_name || 'Former member',

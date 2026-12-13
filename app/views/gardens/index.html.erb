@@ -1,25 +1,25 @@
 <%= turbo_stream_from @member %>
-<% @pots.each { |pot| concat turbo_stream_from(pot) } %>
+<% @gardens.each { |garden| concat turbo_stream_from(garden) } %>
 <%= render 'shared/app_header' %>
 
 <div class="w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
   <div class="flex items-center justify-between mb-4">
-    <h1 class="text-xl font-semibold">Pots</h1>
-    <%= button_to 'New pot', pots_path, class: 'btn btn-primary btn-sm rounded-xl' %>
+    <h1 class="text-xl font-semibold">Gardens</h1>
+    <%= button_to 'New garden', gardens_path, class: 'btn btn-primary btn-sm rounded-xl' %>
   </div>
 
-  <% if @pots.empty? %>
-    <p class="bg-base-200 rounded-3xl p-8 text-center text-base-content/60">No pots yet.</p>
+  <% if @gardens.empty? %>
+    <p class="bg-base-200 rounded-3xl p-8 text-center text-base-content/60">No gardens yet.</p>
   <% else %>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4">
-      <% @pots.each do |pot| %>
+      <% @gardens.each do |garden| %>
         <article class="card bg-base-200 rounded-3xl relative transition hover:bg-base-300/60">
           <div class="card-body p-5 gap-2 items-center text-center">
             <h2 class="card-title text-lg">
-              <%= link_to pot.display_name, pot_path(pot), class: 'after:absolute after:inset-0 after:rounded-3xl' %>
+              <%= link_to garden.display_name, garden_path(garden), class: 'after:absolute after:inset-0 after:rounded-3xl' %>
             </h2>
             <%= render 'shared/plant', class: 'size-16 my-1' %>
-            <p class="text-sm text-base-content/60"><%= pluralize(pot.people_count, 'person', plural: 'people') %></p>
+            <p class="text-sm text-base-content/60"><%= pluralize(garden.people_count, 'person', plural: 'people') %></p>
           </div>
         </article>
       <% end %>

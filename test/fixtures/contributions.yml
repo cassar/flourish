@@ -4,7 +4,7 @@ one:
   amount_in_base_units: 100
   distribution: two
   member: one
-  pot: member_one_contributions
+  garden: member_one_contributions
   transaction_identifier: contribution_one_transaction_identifier
   fees_in_base_units: 10
   created_at: Mon, 14th Oct 2024
@@ -13,6 +13,6 @@ one:
 two:
   amount_in_base_units: 1
   member: two
-  pot: member_two_contributions
+  garden: member_two_contributions
   created_at: Mon, 14th Oct 2024
   uuid: a1b2c3d4-e5f6-7890-abcd-ef1234567890

@@ -1,33 +1,33 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 member_one_contributions_one:
-  pot: member_one_contributions
+  garden: member_one_contributions
   member: one
 
 member_one_contributions_admin:
-  pot: member_one_contributions
+  garden: member_one_contributions
   member: admin
 
 member_two_contributions_two:
-  pot: member_two_contributions
+  garden: member_two_contributions
   member: two
 
 member_two_contributions_admin:
-  pot: member_two_contributions
+  garden: member_two_contributions
   member: admin
 
 general_admin:
-  pot: general
+  garden: general
   member: admin
 
 general_one:
-  pot: general
+  garden: general
   member: one
 
 general_two:
-  pot: general
+  garden: general
   member: two
 
 general_active:
-  pot: general
+  garden: general
   member: active

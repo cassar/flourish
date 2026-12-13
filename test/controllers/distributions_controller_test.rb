@@ -6,17 +6,17 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'requires sign in' do
-    assert_requires_sign_in { get pot_distribution_path(pots(:general), distributions(:one)) }
+    assert_requires_sign_in { get garden_distribution_path(gardens(:general), distributions(:one)) }
   end
 
-  test 'is addressed by its number within the pot' do
-    path = pot_distribution_path(pots(:general), distributions(:one))
+  test 'is addressed by its number within the garden' do
+    path = garden_distribution_path(gardens(:general), distributions(:one))
 
-    assert_equal "/pots/#{pots(:general).id}/distributions/1", path
+    assert_equal "/gardens/#{gardens(:general).id}/distributions/1", path
   end
 
   test 'shows the total, date and who was paid' do
-    get pot_distribution_path(pots(:general), distributions(:one))
+    get garden_distribution_path(gardens(:general), distributions(:one))
 
     assert_response :success
     assert_select 'h1', 'Distribution #1'
@@ -33,7 +33,7 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
   test 'shows a dividend whose member has since been removed' do
     members(:two).destroy # nullifies dividends(:pending_payout_two).member_id, as in production
 
-    get pot_distribution_path(pots(:general), distributions(:one))
+    get garden_distribution_path(gardens(:general), distributions(:one))
 
     assert_response :success
 
@@ -43,41 +43,41 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'shows the contributor above the distribution' do
-    get pot_distribution_path(pots(:general), distributions(:two))
+    get garden_distribution_path(gardens(:general), distributions(:two))
 
     assert_select '[data-contributor]', text: /Member #{members(:one).id}\s+\$1.00/
   end
 
   test 'omits the contributor when the distribution has no contribution' do
-    get pot_distribution_path(pots(:general), distributions(:one))
+    get garden_distribution_path(gardens(:general), distributions(:one))
 
     assert_select '[data-contributor]', count: 0
   end
 
   test 'shows an empty state when no one was paid' do
-    get pot_distribution_path(pots(:general), distributions(:two))
+    get garden_distribution_path(gardens(:general), distributions(:two))
 
     assert_select 'p', text: 'No one was paid from this distribution.'
   end
 
-  test "can't see distributions of pots I'm not in" do
-    members(:one).pot_memberships.where(pot: pots(:general)).destroy_all
+  test "can't see distributions of gardens I'm not in" do
+    members(:one).garden_memberships.where(garden: gardens(:general)).destroy_all
 
-    get pot_distribution_path(pots(:general), distributions(:one))
+    get garden_distribution_path(gardens(:general), distributions(:one))
 
     assert_response :not_found
   end
 
   test 'unknown distribution number is not found' do
-    get pot_distribution_path(pots(:general), 999)
+    get garden_distribution_path(gardens(:general), 999)
 
     assert_response :not_found
   end
 
-  test 'pot page tiles link to the distribution' do
-    get pot_path(pots(:general))
+  test 'garden page tiles link to the distribution' do
+    get garden_path(gardens(:general))
 
-    assert_select 'a[data-distribution][href=?]', pot_distribution_path(pots(:general), distributions(:one))
+    assert_select 'a[data-distribution][href=?]', garden_distribution_path(gardens(:general), distributions(:one))
   end
 
   test 'an open distribution lets other members claim and lists who has' do
@@ -85,7 +85,7 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
     distribution.claims.create!(member: members(:two))
     sign_in users(:admin)
 
-    get pot_distribution_path(pots(:general), distribution)
+    get garden_distribution_path(gardens(:general), distribution)
 
     assert_select '[data-claims] h2', 'Open for claims'
     assert_select 'button', 'Claim a share'
@@ -98,13 +98,13 @@ class DistributionsControllerTest < ActionDispatch::IntegrationTest
     distribution.claims.create!(member: members(:admin))
     sign_in users(:admin)
 
-    get pot_distribution_path(pots(:general), distribution)
+    get garden_distribution_path(gardens(:general), distribution)
 
     assert_select 'button', 'Withdraw claim'
   end
 
   test 'the contributor sees they will pay out claimants, with no claim button' do
-    get pot_distribution_path(pots(:general), create_open_distribution)
+    get garden_distribution_path(gardens(:general), create_open_distribution)
 
     assert_select '[data-claims] p', /You.ll pay out whoever claims/
     assert_select 'button', text: 'Claim a share', count: 0

@@ -48,7 +48,7 @@ class DividendTest < ActiveSupport::TestCase
     assert_includes dividend.errors[:member], "can't receive a dividend from their own distribution"
   end
 
-  test 'anyone else in the pot can receive a dividend from the distribution' do
+  test 'anyone else in the garden can receive a dividend from the distribution' do
     assert_predicate Dividend.new(amount: amounts(:three), member: members(:two)), :valid?
   end
 

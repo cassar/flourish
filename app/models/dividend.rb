@@ -14,7 +14,7 @@ class Dividend < ApplicationRecord
   has_one :distribution, through: :amount
   has_one :pay_out, dependent: :destroy
 
-  scope :in_pot, ->(pot) { joins(amount: :distribution).where(distributions: { pot_id: pot.id }) }
+  scope :in_garden, ->(garden) { joins(amount: :distribution).where(distributions: { garden_id: garden.id }) }
 
   validate :not_to_the_contributor, if: -> { member_id_changed? || amount_id_changed? }
 

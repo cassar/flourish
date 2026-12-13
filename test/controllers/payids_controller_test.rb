@@ -9,10 +9,10 @@ class PayidsControllerTest < ActionDispatch::IntegrationTest
 
   test 'saves the current member PayID and goes back' do
     patch payid_path, params: { member: { payid: ' me@example.com ' } },
-                      headers: { 'Referer' => pot_url(pots(:general)) }
+                      headers: { 'Referer' => garden_url(gardens(:general)) }
 
     assert_equal 'me@example.com', members(:one).reload.payid
-    assert_redirected_to pot_url(pots(:general))
+    assert_redirected_to garden_url(gardens(:general))
     assert_equal 'PayID saved.', flash[:notice]
   end
 
@@ -20,7 +20,7 @@ class PayidsControllerTest < ActionDispatch::IntegrationTest
     patch payid_path, params: { member: { payid: 'not a payid' } }
 
     assert_nil members(:one).reload.payid
-    assert_redirected_to pots_path
+    assert_redirected_to gardens_path
     assert_equal 'PayID must be an email address or Australian mobile number', flash[:alert]
   end
 end

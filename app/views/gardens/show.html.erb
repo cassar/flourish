@@ -1,9 +1,9 @@
-<%= turbo_stream_from @pot %>
+<%= turbo_stream_from @garden %>
 <%= render 'shared/app_header' %>
 
 <%
-  # The pot sits in the centre of the square stage; its members are placed
-  # evenly on a circle around it (percentages of the stage). Larger pots
+  # The garden sits in the centre of the square stage; its members are placed
+  # evenly on a circle around it (percentages of the stage). Larger gardens
   # alternate between two rings so neighbouring boxes don't collide.
   count = @memberships.size
   large = count > 10
@@ -15,12 +15,12 @@
 %>
 
 <div class="relative w-full max-w-md sm:max-w-3xl lg:max-w-5xl">
-  <%= render 'shared/back_link', path: pots_path, label: 'Pots' %>
+  <%= render 'shared/back_link', path: gardens_path, label: 'Gardens' %>
 
   <div class="flex justify-end mb-6 sm:mb-0 sm:absolute sm:right-0 sm:top-12 sm:z-10">
-    <%= button_to 'Leave pot', pot_membership_path(@pot), method: :delete,
+    <%= button_to 'Leave garden', garden_membership_path(@garden), method: :delete,
         class: 'btn btn-ghost btn-sm rounded-xl text-base-content/60 hover:text-error',
-        form: { data: { turbo_confirm: "Leave #{@pot.display_name}?", confirm_button: 'Leave' } } %>
+        form: { data: { turbo_confirm: "Leave #{@garden.display_name}?", confirm_button: 'Leave' } } %>
   </div>
 
   <div class="flex flex-wrap items-center justify-center gap-2 sm:block sm:relative sm:aspect-square sm:mx-auto <%= large ? 'sm:max-w-3xl' : 'sm:max-w-2xl' %>">
@@ -31,15 +31,15 @@
     </svg>
 
     <section class="w-full mb-4 sm:mb-0 sm:w-52 sm:absolute sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 bg-base-200 rounded-3xl p-6 flex flex-col items-center text-center shadow-sm">
-      <h1 class="sr-only"><%= @pot.display_name %></h1>
-      <%= link_to 'Contribute', new_pot_contribution_path(@pot), data: { contribute: true },
+      <h1 class="sr-only"><%= @garden.display_name %></h1>
+      <%= link_to 'Contribute', new_garden_contribution_path(@garden), data: { contribute: true },
           class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-2' %>
       <%= render 'shared/plant', class: 'size-32 mb-1' %>
       <p class="text-sm text-base-content/60"><%= pluralize(count, 'person', plural: 'people') %></p>
     </section>
 
     <% @memberships.zip(positions).each do |membership, (x, y)| %>
-      <%= link_to pot_member_path(@pot, membership.member), data: { person: true }, style: "--x: #{x}%; --y: #{y}%",
+      <%= link_to garden_member_path(@garden, membership.member), data: { person: true }, style: "--x: #{x}%; --y: #{y}%",
           class: "block sm:absolute sm:left-(--x) sm:top-(--y) sm:-translate-x-1/2 sm:-translate-y-1/2 rounded-2xl text-center whitespace-nowrap shadow-sm bg-base-200 transition hover:bg-base-300/60 #{large ? 'px-3 py-1.5 lg:px-4 lg:py-2' : 'px-4 py-2'}" do %>
         <p class="font-medium before:content-['🐝'] before:mr-1.5 <%= large ? 'text-xs lg:text-sm' : 'text-sm' %>">
           <%= membership.member.display_name %>
@@ -55,7 +55,7 @@
     <% else %>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
         <% @distributions.each do |distribution| %>
-          <%= link_to pot_distribution_path(@pot, distribution), data: { distribution: true },
+          <%= link_to garden_distribution_path(@garden, distribution), data: { distribution: true },
               class: 'block bg-base-200 rounded-2xl px-4 py-5 text-center transition hover:bg-base-300/60' do %>
             <p class="text-lg font-semibold tabular-nums">
               <%= distribution.amount_formatted_without_currency %>
