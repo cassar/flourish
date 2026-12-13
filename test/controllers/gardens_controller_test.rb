@@ -41,15 +41,14 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'h1', "Garden #{gardens(:general).id}"
-    assert_select 'a[data-contribute][href=?]', new_garden_contribution_path(gardens(:general)), 'Contribute'
-    assert_select 'section p', '4 people'
-    people = css_select('[data-person]').map { |li| li.text.squish }
+    assert_select 'section a[data-contribute][href=?]', new_garden_contribution_path(gardens(:general)), 'Contribute'
+    people = css_select('[data-person] [data-name]').map { |name| name.text.squish }
 
     assert_equal 4, people.size
     assert_includes people, 'Luke'
     assert_equal 'You', people.first, 'my own bee sits in the centre'
-    assert_select 'section [data-person]', 'You'
     assert_includes people, "Member #{members(:two).id}"
+    assert_select '[data-person] [data-name].hidden', 4, 'names show only on hover or tap'
   end
 
   test 'show gives each member a pot, with bees for claims' do
@@ -60,10 +59,21 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
     assert_select '[data-pot]', 4
     assert_select "#pot_#{members(:one).id} svg", 1
     assert_select "#pot_#{members(:two).id} svg", 0, 'no pot until they contribute'
-    assert_select 'section [data-person]', 'Your pot'
+    assert_select 'section [data-person] [data-name]', 'You'
     assert_select "#pot_#{members(:one).id} [data-bee]", 1
-    assert_select "#pot_#{members(:one).id} a[href=?]", garden_distribution_path(gardens(:general), 10)
+    assert_select "#pot_#{members(:one).id} a[data-contribute]", 1, 'my own pot is how I contribute'
     assert_select "#pot_#{members(:two).id} [data-bee]", 0
+
+    sign_in users(:admin)
+    get garden_path(gardens(:general))
+
+    assert_select "#pot_#{members(:one).id} a[href=?]", garden_distribution_path(gardens(:general), 10)
+  end
+
+  test 'my pot shows even before I contribute, as the way to contribute' do
+    get garden_path(gardens(:general))
+
+    assert_select "#pot_#{members(:one).id} a[data-contribute] svg", 1
   end
 
   test 'show lists distribution totals, newest first' do

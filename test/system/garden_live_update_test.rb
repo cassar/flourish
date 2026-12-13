@@ -10,14 +10,26 @@ class GardenLiveUpdateTest < ApplicationSystemTestCase
 
     visit garden_path(garden)
 
-    assert_text member.display_name
-    assert_text '4 people'
+    assert_selector "#pot_#{member.id}"
+    assert_selector '[data-person]', count: 4
 
     perform_enqueued_jobs do
       membership.destroy!
     end
 
-    assert_no_text member.display_name
-    assert_text '3 people'
+    assert_no_selector "#pot_#{member.id}"
+    assert_selector '[data-person]', count: 3
+  end
+
+  test 'a bee shows its name on hover' do
+    sign_in_as users(:one)
+    visit garden_path(gardens(:general))
+
+    bee = find("#pot_#{members(:two).id} [data-person]")
+
+    assert_no_text "Member #{members(:two).id}"
+    bee.hover
+
+    assert_text "Member #{members(:two).id}"
   end
 end

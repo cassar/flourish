@@ -13,7 +13,7 @@ class MembersControllerTest < ActionDispatch::IntegrationTest
     get garden_path(gardens(:general))
 
     assert_select 'a[data-person][href=?]', garden_member_path(gardens(:general), members(:two)),
-                  text: "Member #{members(:two).id}"
+                  text: "🐝 Member #{members(:two).id}"
   end
 
   test 'shows the member with their dividends in this garden' do

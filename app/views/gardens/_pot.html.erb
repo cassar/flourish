@@ -1,12 +1,17 @@
-<%# One member's bee, hovering above their pot (a Garden::Pot) once they've contributed. %>
+<%# One member's bee, hovering above their pot (a Garden::Pot) once they've contributed. Your own pot is always shown, as the way to contribute. %>
 <%= tag.div id: "pot_#{pot.member.id}", data: { pot: true }, class: 'flex flex-col items-center' do %>
+  <%# The name shows when the bee is hovered, or tapped once on a touch screen (see application.js). %>
   <%= link_to garden_member_path(garden, pot.member), data: { person: true },
-      class: "animate-hover motion-reduce:animate-none rounded-full #{local_assigns[:label] ? 'bg-base-100' : 'bg-base-200'} shadow-sm whitespace-nowrap font-medium transition hover:bg-base-300/60 before:content-['🐝'] before:mr-1 #{size == :small ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'}",
+      aria: { label: local_assigns.fetch(:label, pot.member.display_name) },
+      class: "group animate-hover motion-reduce:animate-none inline-flex items-center gap-1 rounded-full #{local_assigns[:label] ? 'bg-base-100' : 'bg-base-200'} shadow-sm whitespace-nowrap font-medium transition hover:bg-base-300/60 #{size == :small ? 'px-2 py-1 text-xs' : 'px-2.5 py-1.5 text-sm'}",
       style: "animation-delay: -#{(index * 0.45) % 3.2}s" do %>
-    <%= local_assigns.fetch(:label, pot.member.display_name) %>
+    <span aria-hidden="true">🐝</span>
+    <span data-name class="hidden group-hover:inline group-focus-visible:inline group-[.revealed]:inline"><%= local_assigns.fetch(:label, pot.member.display_name) %></span>
   <% end %>
 
-  <% if pot.grown %>
+  <% if local_assigns[:contribute] %>
+    <%= render 'gardens/plant', garden:, pot:, size: :centre, contribute: true %>
+  <% elsif pot.grown %>
     <%= render 'gardens/plant', garden:, pot:, size: %>
   <% end %>
 <% end %>
