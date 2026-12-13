@@ -30,7 +30,7 @@
       <%= link_to 'Contribute', new_garden_contribution_path(@garden), data: { contribute: true },
           class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mb-3' %>
       <% mine.each do |pot| %>
-        <%= render 'gardens/pot', garden: @garden, pot:, index: 0, size: :large, label: 'Your pot' %>
+        <%= render 'gardens/pot', garden: @garden, pot:, index: 0, size: :large, label: (pot.grown ? 'Your pot' : 'You') %>
       <% end %>
       <p class="mt-2 text-sm text-base-content/60"><%= pluralize(count, 'person', plural: 'people') %></p>
       <p class="mt-2 text-xs text-base-content/50">🐝 waiting on a share · 🌸 paid and received</p>

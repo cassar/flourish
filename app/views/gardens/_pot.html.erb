@@ -1,4 +1,4 @@
-<%# One member's pot (a Garden::Pot): a plant that grows a flower for each confirmed dividend, with bees for those still waiting. %>
+<%# One member's bee, above their pot (a Garden::Pot) once they've contributed: a plant that grows a flower for each confirmed dividend, with bees for those still waiting. %>
 <%
   max_shown = 5
   flower_spots = [[32, 7], [15, 21], [49, 16], [22, 11], [42, 9]]
@@ -13,46 +13,43 @@
     <%= local_assigns.fetch(:label, pot.member.display_name) %>
   <% end %>
 
-  <%= link_to (pot.open_distribution ? garden_distribution_path(garden, pot.open_distribution) : garden_member_path(garden, pot.member)),
-      aria: { label: "#{pot.member.display_name}'s pot" },
-      class: "relative -mt-1 block rounded-2xl transition hover:bg-base-300/40 #{'ring-2 ring-accent ring-offset-2 ring-offset-base-100' if pot.open_distribution}" do %>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="<%= size == :small ? 'size-14' : 'size-20' %>" aria-hidden="true">
-      <% if pot.grown %>
+  <% if pot.grown %>
+    <%= link_to (pot.open_distribution ? garden_distribution_path(garden, pot.open_distribution) : garden_member_path(garden, pot.member)),
+        aria: { label: "#{pot.member.display_name}'s pot" },
+        class: "relative -mt-1 block rounded-2xl transition hover:bg-base-300/40 #{'ring-2 ring-accent ring-offset-2 ring-offset-base-100' if pot.open_distribution}" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="<%= size == :small ? 'size-14' : 'size-20' %>" aria-hidden="true">
         <path d="M32 44 V22" class="stroke-primary" stroke-width="2.5" stroke-linecap="round" fill="none" />
         <path d="M32 36 C24 36 15 32 14 23 C23 23 31 27 32 36 Z" class="fill-primary" />
         <path d="M32 31 C40 31 49 27 50 18 C41 18 33 22 32 31 Z" class="fill-secondary" />
         <path d="M32 23 C27 19 27 11 32 6 C37 11 37 19 32 23 Z" class="fill-accent" />
-      <% else %>
-        <path d="M32 44 V38" class="stroke-primary" stroke-width="2.5" stroke-linecap="round" fill="none" />
-        <path d="M32 40 C29 40 26 38 26 35 C29 35 32 37 32 40 Z" class="fill-accent" />
-      <% end %>
-      <% pot.flowers.first(max_shown).each_with_index do |dividend, i| %>
-        <% x, y = flower_spots[i] %>
-        <g id="flower_<%= dividend.id %>" data-flower class="animate-bloom motion-reduce:animate-none" style="transform-box: fill-box; transform-origin: center">
-          <% 5.times do |petal| %>
-            <% angle = (petal * 72 - 90) * Math::PI / 180 %>
-            <circle cx="<%= (x + 3 * Math.cos(angle)).round(2) %>" cy="<%= (y + 3 * Math.sin(angle)).round(2) %>" r="2.6" fill="<%= petal_colours[dividend.id % petal_colours.size] %>" />
-          <% end %>
-          <circle cx="<%= x %>" cy="<%= y %>" r="1.8" fill="oklch(80% 0.17 85)" />
-        </g>
-      <% end %>
-      <rect x="17" y="42" width="30" height="5" rx="2" class="fill-primary" />
-      <path d="M20 47 H44 L41 58 H23 Z" class="fill-primary/70" />
-    </svg>
+        <% pot.flowers.first(max_shown).each_with_index do |dividend, i| %>
+          <% x, y = flower_spots[i] %>
+          <g id="flower_<%= dividend.id %>" data-flower class="animate-bloom motion-reduce:animate-none" style="transform-box: fill-box; transform-origin: center">
+            <% 5.times do |petal| %>
+              <% angle = (petal * 72 - 90) * Math::PI / 180 %>
+              <circle cx="<%= (x + 3 * Math.cos(angle)).round(2) %>" cy="<%= (y + 3 * Math.sin(angle)).round(2) %>" r="2.6" fill="<%= petal_colours[dividend.id % petal_colours.size] %>" />
+            <% end %>
+            <circle cx="<%= x %>" cy="<%= y %>" r="1.8" fill="oklch(80% 0.17 85)" />
+          </g>
+        <% end %>
+        <rect x="17" y="42" width="30" height="5" rx="2" class="fill-primary" />
+        <path d="M20 47 H44 L41 58 H23 Z" class="fill-primary/70" />
+      </svg>
 
-    <% if pot.bees.any? %>
-      <span class="absolute inset-x-0 bottom-1 flex justify-center -space-x-1 text-sm leading-none">
-        <% pot.bees.first(max_shown).each do |bee| %>
-          <span id="bee_<%= bee.key %>" data-bee title="<%= bee.member&.display_name %>"
-                class="animate-hover motion-reduce:animate-none" style="animation-delay: -<%= (bee.key[/\d+/].to_i * 7 % 32) / 10.0 %>s">🐝</span>
-        <% end %>
-        <% if extra_bees.positive? %>
-          <span class="text-[10px] font-semibold text-base-content/70 self-center">+<%= extra_bees %></span>
-        <% end %>
-      </span>
-    <% end %>
-    <% if extra_flowers.positive? %>
-      <span class="absolute right-0 top-0 text-[10px] font-semibold text-base-content/70">+<%= extra_flowers %> 🌸</span>
+      <% if pot.bees.any? %>
+        <span class="absolute inset-x-0 bottom-1 flex justify-center -space-x-1 text-sm leading-none">
+          <% pot.bees.first(max_shown).each do |bee| %>
+            <span id="bee_<%= bee.key %>" data-bee title="<%= bee.member&.display_name %>"
+                  class="animate-hover motion-reduce:animate-none" style="animation-delay: -<%= (bee.key[/\d+/].to_i * 7 % 32) / 10.0 %>s">🐝</span>
+          <% end %>
+          <% if extra_bees.positive? %>
+            <span class="text-[10px] font-semibold text-base-content/70 self-center">+<%= extra_bees %></span>
+          <% end %>
+        </span>
+      <% end %>
+      <% if extra_flowers.positive? %>
+        <span class="absolute right-0 top-0 text-[10px] font-semibold text-base-content/70">+<%= extra_flowers %> 🌸</span>
+      <% end %>
     <% end %>
   <% end %>
 <% end %>

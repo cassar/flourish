@@ -47,8 +47,8 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal 4, people.size
     assert_includes people, 'Luke'
-    assert_equal 'Your pot', people.first, 'my own pot sits in the centre'
-    assert_select 'section [data-person]', 'Your pot'
+    assert_equal 'You', people.first, 'my own bee sits in the centre'
+    assert_select 'section [data-person]', 'You'
     assert_includes people, "Member #{members(:two).id}"
   end
 
@@ -58,6 +58,9 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
     get garden_path(gardens(:general))
 
     assert_select '[data-pot]', 4
+    assert_select "#pot_#{members(:one).id} svg", 1
+    assert_select "#pot_#{members(:two).id} svg", 0, 'no pot until they contribute'
+    assert_select 'section [data-person]', 'Your pot'
     assert_select "#pot_#{members(:one).id} [data-bee]", 1
     assert_select "#pot_#{members(:one).id} a[href=?]", garden_distribution_path(gardens(:general), 10)
     assert_select "#pot_#{members(:two).id} [data-bee]", 0
