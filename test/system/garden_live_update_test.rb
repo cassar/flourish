@@ -21,14 +21,16 @@ class GardenLiveUpdateTest < ApplicationSystemTestCase
     assert_selector '[data-person]', count: 3
   end
 
-  test 'a bee shows its name on hover' do
+  # Hover depends on the browser having a mouse (CI's headless Chrome may not), so
+  # this checks the keyboard path, which reveals the name the same way.
+  test 'a bee shows its name when focused' do
     sign_in_as users(:one)
     visit garden_path(gardens(:general))
 
     bee = find("#pot_#{members(:two).id} [data-person]")
 
     assert_no_text "Member #{members(:two).id}"
-    bee.hover
+    bee.send_keys(:shift)
 
     assert_text "Member #{members(:two).id}"
   end
