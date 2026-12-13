@@ -55,6 +55,10 @@ class GardenPotsTest < ActiveSupport::TestCase
     assert_empty pot_for(members(:one)).bees
   end
 
+  test 'pot_for finds one member’s pot' do
+    assert_equal members(:one), @garden.pot_for(members(:one)).member
+  end
+
   private
 
   def pot_for(member)

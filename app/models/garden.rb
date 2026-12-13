@@ -11,6 +11,10 @@ class Garden < ApplicationRecord
     Pots.new(self).to_a
   end
 
+  def pot_for(member)
+    pots.find { |pot| pot.member == member }
+  end
+
   # Deliberately ignores the unused `name` column ahead of the pending redesign.
   def display_name
     "Garden #{id}"

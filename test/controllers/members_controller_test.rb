@@ -39,6 +39,23 @@ class MembersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "shows the member's pot with a flower for each of their latest confirmed dividends" do
+    distribution = create_open_distribution
+    distribution.claims.create!(member: members(:admin))
+    distribution.close!
+    distribution.dividends.sole.tap(&:mark_sent!).paid_out!
+
+    get garden_member_path(gardens(:general), members(:one))
+
+    assert_select '[data-member-pot] [data-flower]', 1
+  end
+
+  test 'shows no pot for a member who has not contributed' do
+    get garden_member_path(gardens(:general), members(:two))
+
+    assert_select '[data-member-pot]', 0
+  end
+
   test 'shows only contributions made to this garden' do
     get garden_member_path(gardens(:member_one_contributions), members(:one))
 

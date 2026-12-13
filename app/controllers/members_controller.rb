@@ -4,6 +4,7 @@ class MembersController < ApplicationController
   def show
     @membership = @garden.garden_memberships.find_by!(member_id: params.expect(:id))
     @member = @membership.member
+    @pot = @garden.pot_for(@member)
     load_activity
   end
 
