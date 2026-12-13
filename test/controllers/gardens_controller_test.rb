@@ -64,11 +64,12 @@ class GardensControllerTest < ActionDispatch::IntegrationTest
     assert_select "#member_#{members(:one).id} svg", 0, 'bees hover without pots'
   end
 
-  test 'my bee sits in the centre on my pot, which is how I contribute' do
+  test 'my bee sits in the centre above my pot, with Contribute below it' do
     get garden_path(gardens(:general))
 
     assert_select 'section [data-person] [data-name]', 'You'
-    assert_select 'section a[data-contribute][href=?] svg', new_garden_contribution_path(gardens(:general)), 1
+    assert_select 'section a[href=?] svg', garden_pot_path(gardens(:general), members(:one)), 1
+    assert_select 'section svg + a[data-contribute], section a + a[data-contribute]', 'Contribute'
   end
 
   test 'show has an empty state for pots' do
