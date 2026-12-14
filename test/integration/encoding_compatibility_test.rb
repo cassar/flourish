@@ -1,7 +1,7 @@
 require 'test_helper'
 
 class EncodingCompatibilityTest < ActionDispatch::IntegrationTest
-  test 'malformed UTF-16LE multipart params return 400 instead of 500' do
+  test 'malformed UTF-16LE multipart params do not cause a server error' do
     value = 'value'.encode('UTF-16LE').b
     body = (+'').b
     body << "------X\r\n"
@@ -16,6 +16,8 @@ class EncodingCompatibilityTest < ActionDispatch::IntegrationTest
       'CONTENT_LENGTH' => body.bytesize.to_s
     }, env: { 'rack.input' => StringIO.new(body) }
 
-    assert_response :bad_request
+    # 400 from MalformedRequestGuard on older Rails; newer Rails tags
+    # non-UTF-8 multipart values as binary, so the request reaches the app.
+    assert_operator response.status, :<, 500
   end
 end
