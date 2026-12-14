@@ -1,4 +1,5 @@
 <%= turbo_stream_from @distribution %>
+<%= turbo_stream_from @dividend.member if @dividend.member %>
 <%= render 'shared/app_header' %>
 
 <%
