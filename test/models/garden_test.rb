@@ -16,4 +16,12 @@ class GardenTest < ActiveSupport::TestCase
   test 'display_name' do
     assert_equal "Garden #{gardens(:general).id}", gardens(:general).display_name
   end
+
+  test 'distribution_by_number! finds a distribution by its number within the garden' do
+    assert_equal distributions(:one), gardens(:general).distribution_by_number!(1)
+  end
+
+  test 'distribution_by_number! raises when no distribution has that number in the garden' do
+    assert_raises(ActiveRecord::RecordNotFound) { gardens(:general).distribution_by_number!(999) }
+  end
 end

@@ -24,6 +24,6 @@ class ClaimsController < ApplicationController
   private
 
   def set_distribution
-    @distribution = @garden.distributions.find_by!(number: params.expect(:distribution_id))
+    @distribution = @garden.distribution_by_number!(params.expect(:distribution_id))
   end
 end

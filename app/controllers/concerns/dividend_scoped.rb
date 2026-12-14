@@ -10,7 +10,7 @@ module DividendScoped
   private
 
   def set_dividend
-    @distribution = @garden.distributions.find_by!(number: params.expect(:distribution_id))
+    @distribution = @garden.distribution_by_number!(params.expect(:distribution_id))
     @dividend = @distribution.dividends.find(dividend_id)
   end
 

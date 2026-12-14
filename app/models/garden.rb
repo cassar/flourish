@@ -15,6 +15,10 @@ class Garden < ApplicationRecord
     pots.find { |pot| pot.member == member }
   end
 
+  def distribution_by_number!(number)
+    distributions.find_by!(number:)
+  end
+
   # Deliberately ignores the unused `name` column ahead of the pending redesign.
   def display_name
     "Garden #{id}"

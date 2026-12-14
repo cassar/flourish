@@ -2,7 +2,7 @@ class DistributionsController < ApplicationController
   before_action :set_garden
 
   def show
-    @distribution = @garden.distributions.find_by!(number: params.expect(:id))
+    @distribution = @garden.distribution_by_number!(params.expect(:id))
     @dividends = @distribution.dividends
       .includes(:member, :pay_out, :amount)
       .order(:status, :id)
