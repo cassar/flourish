@@ -90,7 +90,11 @@ Devise.setup do |config|
   # It will change confirmation, password recovery and other workflows
   # to behave the same regardless if the e-mail provided was right or wrong.
   # Does not affect registerable.
-  # config.paranoid = true
+  #
+  # Flourish has no self sign-up (no :registerable): every account belongs to
+  # an invited member, so confirming which emails are registered via these
+  # forms' differing responses would let an attacker enumerate members to target.
+  config.paranoid = true
 
   # By default Devise will store the user in session. You can skip storage for
   # particular strategies by setting this option.
