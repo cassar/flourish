@@ -4,14 +4,9 @@ require 'test_helper'
 # then the recipient confirms it arrived.
 class DividendPaymentFlowTest < ActionDispatch::IntegrationTest
   setup do
-    @garden = gardens(:general)
-    @distribution = @garden.distributions.create!(number: 10, amount_in_base_units: 5_000)
-    @garden.contributions.create!(member: members(:one), distribution: @distribution,
-                                  amount_in_base_units: 5_000, currency: 'AUD')
-    @distribution.claims.create!(member: members(:admin))
-    @distribution.close!
-    @dividend = @distribution.dividends.sole
-    members(:admin).update!(payid: 'admin@example.com')
+    @dividend = create_sent_dividend
+    @distribution = @dividend.distribution
+    @garden = @distribution.garden
   end
 
   test 'the contributor sees the PayID, amount and reference to pay' do

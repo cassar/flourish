@@ -55,6 +55,15 @@ module ActiveSupport
       distribution
     end
 
+    def create_sent_dividend(cents: 5_000, recipient: members(:admin))
+      distribution = create_open_distribution(cents:)
+      distribution.claims.create!(member: recipient)
+      distribution.close!
+      dividend = distribution.dividends.sole
+      recipient.update!(payid: 'admin@example.com')
+      dividend
+    end
+
     def stub_eu_central_bank_request
       stub_request(:get, 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml')
         .with(
