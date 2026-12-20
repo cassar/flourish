@@ -1,6 +1,9 @@
 steps:
   - label: ":docker: Warm CI Cache"
     key: warm-cache
+    # Overrides the pipeline's 2-minute default step timeout (a Buildkite setting):
+    # an uncached image build normally takes 5-15 min.
+    timeout_in_minutes: 20
     # Main gets its own lane (${BUILDKITE_BRANCH:0:4} = "main") so it never queues
     # behind a burst of Dependabot ("depe") or runtime-bump ("runt") CI image
     # rebuilds; PR branches of one kind still share a lane.
@@ -136,6 +139,8 @@ steps:
 
   - label: ":docker: Build & Push"
     key: build
+    # Overrides the 2-minute default step timeout, as for Warm CI Cache
+    timeout_in_minutes: 20
     concurrency: 1
     concurrency_group: cassar/docker-build/flourish
     command:
