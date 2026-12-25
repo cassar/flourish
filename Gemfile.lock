@@ -19,7 +19,7 @@ GIT
 
 GIT
   remote: https://github.com/rails/rails.git
-  revision: 86f940161bd36da69ec5bde18943d25485e7a329
+  revision: a1d9814a1001265c8c8d3438674303c0d9450788
   branch: main
   specs:
     actioncable (8.2.0.alpha)
@@ -271,6 +271,7 @@ GEM
     marcel (2.1.0)
     matrix (0.4.3)
     mini_mime (1.1.5)
+    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -283,7 +284,7 @@ GEM
     msgpack (1.8.8)
     multi_xml (0.9.1)
       bigdecimal (>= 3.1, < 5)
-    net-imap (0.6.9)
+    net-imap (0.7.0)
       date
       net-protocol
     net-pop (0.1.2)
@@ -299,14 +300,17 @@ GEM
     net-ssh (8.3.1)
       logger
       openssl (>= 3.2.0)
-    nio4r (2.7.5)
-    nokogiri (1.19.7-aarch64-linux-gnu)
+    nio4r (2.8.1)
+    nokogiri (1.19.8)
+      mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm64-darwin)
+    nokogiri (1.19.8-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-darwin)
+    nokogiri (1.19.8-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.19.8-x86_64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.19.8-x86_64-linux-gnu)
       racc (~> 1.4)
     openssl (4.1.0)
     orm_adapter (0.5.0)
@@ -357,7 +361,7 @@ GEM
       rack (>= 3.2.0)
       ractor-pool
       red-black-tree
-    rbs (4.3.0)
+    rbs (4.4.0)
       logger
       prism (>= 1.6.0)
       tsort
@@ -442,6 +446,8 @@ GEM
       actionpack (>= 6.1)
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
+    sqlite3 (2.10.2)
+      mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-aarch64-linux-gnu)
     sqlite3 (2.10.2-arm64-darwin)
     sqlite3 (2.10.2-x86_64-darwin)
