@@ -1,5 +1,8 @@
 en:
   controllers:
+    users:
+      sessions:
+        rate_limited: "Too many sign-in attempts. Try again in a few minutes."
     gardens:
       create:
         success: "Garden created."

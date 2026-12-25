@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
-  devise_for :users
+  devise_for :users, controllers: { sessions: "users/sessions" }
 
   resources :gardens, only: %i[index show create] do
     resources :distributions, only: :show do
