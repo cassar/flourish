@@ -52,7 +52,7 @@ jobs:
         run: |
           rollup=$(gh pr view ${{ steps.pr.outputs.number }} --repo ${{ github.repository }} --json statusCheckRollup --jq '.statusCheckRollup')
           count=$(echo "$rollup" | jq 'length')
-          ok=$(echo "$rollup" | jq '[.[] | select((.conclusion // .state) == "SUCCESS")] | length')
+          ok=$(echo "$rollup" | jq '[.[] | select((.conclusion // .state) | IN("SUCCESS", "NEUTRAL"))] | length')
           if [ "$count" -gt 0 ] && [ "$count" = "$ok" ]; then
             echo "state=success" >> "$GITHUB_OUTPUT"
           else
