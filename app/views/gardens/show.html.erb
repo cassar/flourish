@@ -48,7 +48,7 @@
         <% grown.each do |pot| %>
           <%= link_to garden_pot_path(@garden, pot.member), id: "pot_#{pot.member.id}", data: { pot: true },
               class: 'flex flex-col items-center bg-base-200 rounded-2xl px-4 pt-4 pb-3 text-center transition hover:bg-base-300/60' do %>
-            <%= render 'gardens/plant', garden: @garden, pot:, size: :large, link: false %>
+            <%= render 'gardens/plant', pot:, size: :large %>
             <p class="mt-1 text-sm font-medium"><%= pot.member == current_member ? 'Your pot' : pot.member.display_name %></p>
             <% if pot.open_distribution %>
               <span class="badge badge-success badge-sm mt-1">Open for claims</span>

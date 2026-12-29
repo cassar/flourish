@@ -1,0 +1,5 @@
+<%# A member's pot (a Garden::Pot), linked to its open distribution if it has one, otherwise to the pot's page. %>
+<% classes = "relative -mt-1 block rounded-2xl transition hover:bg-base-300/40 #{'ring-2 ring-accent ring-offset-2 ring-offset-base-100' if pot.open_distribution}" %>
+<% href = pot.open_distribution ? garden_distribution_path(garden, pot.open_distribution) : garden_pot_path(garden, pot.member) %>
+<% body = capture { render 'gardens/plant_body', pot:, size: } %>
+<%= link_to body, href, aria: { label: "#{pot.member.display_name}'s pot" }, class: classes %>

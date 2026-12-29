@@ -10,7 +10,7 @@
   <% end %>
 
   <% if local_assigns[:contribute] %>
-    <%= render 'gardens/plant', garden:, pot:, size: :centre %>
+    <%= render 'gardens/plant_link', garden:, pot:, size: :centre %>
     <%= link_to 'Contribute', new_garden_contribution_path(garden), data: { contribute: true },
         class: 'btn btn-primary btn-sm rounded-2xl px-5 shadow-sm mt-3' %>
   <% end %>

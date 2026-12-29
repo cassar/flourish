@@ -9,7 +9,7 @@
     <p class="text-5xl animate-hover motion-reduce:animate-none" aria-hidden="true">🐝</p>
     <% if @pot.grown %>
       <div class="mt-2" data-member-pot>
-        <%= render 'gardens/plant', garden: @garden, pot: @pot, size: :huge %>
+        <%= render 'gardens/plant_link', garden: @garden, pot: @pot, size: :huge %>
       </div>
     <% end %>
     <h1 class="mt-4 text-2xl font-semibold"><%= @member.display_name %></h1>

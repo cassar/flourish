@@ -1,0 +1,32 @@
+<%# The flower-and-bees content of a member's pot (a Garden::Pot): a flower for each of their latest confirmed dividends, and bees for those still waiting. %>
+<%
+  max_shown = 5
+  flower_spots = [[32, 7], [15, 21], [49, 16], [22, 11], [42, 9]]
+  petal_colours = ['oklch(78% 0.15 350)', 'oklch(85% 0.16 90)', 'oklch(72% 0.14 300)', 'oklch(80% 0.13 30)', 'oklch(97% 0.01 90)']
+  # An empty pot (yours, before you've contributed) is cropped to just the pot.
+  svg_size = if pot.grown then { small: 'size-14', large: 'size-20', huge: 'size-32', centre: 'size-40' }.fetch(size)
+             else { small: 'w-14 h-5', large: 'w-20 h-7.5', huge: 'w-32 h-12', centre: 'w-40 h-15' }.fetch(size)
+             end
+%>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="<%= pot.grown ? '0 0 64 64' : '0 38 64 24' %>" class="<%= svg_size %>" aria-hidden="true">
+  <%= render 'shared/pot_shape', grown: pot.grown %>
+  <% pot.flowers.last(max_shown).each_with_index do |dividend, i| %>
+    <% x, y = flower_spots[i] %>
+    <g id="flower_<%= dividend.id %>" data-flower class="animate-bloom motion-reduce:animate-none" style="transform-box: fill-box; transform-origin: center">
+      <% 5.times do |petal| %>
+        <% angle = (petal * 72 - 90) * Math::PI / 180 %>
+        <circle cx="<%= (x + 3 * Math.cos(angle)).round(2) %>" cy="<%= (y + 3 * Math.sin(angle)).round(2) %>" r="2.6" fill="<%= petal_colours[dividend.id % petal_colours.size] %>" />
+      <% end %>
+      <circle cx="<%= x %>" cy="<%= y %>" r="1.8" fill="oklch(80% 0.17 85)" />
+    </g>
+  <% end %>
+</svg>
+
+<% if pot.bees.any? %>
+  <span class="absolute inset-x-0 bottom-[30%] flex justify-center -space-x-1 text-sm leading-none">
+    <% pot.bees.first(max_shown).each do |bee| %>
+      <span id="bee_<%= bee.key %>" data-bee title="<%= bee.member&.display_name %>"
+            class="animate-hover motion-reduce:animate-none" style="animation-delay: -<%= (bee.key[/\d+/].to_i * 7 % 32) / 10.0 %>s">🐝</span>
+    <% end %>
+  </span>
+<% end %>
