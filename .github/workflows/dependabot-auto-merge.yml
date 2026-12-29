@@ -1,5 +1,8 @@
 name: Dependabot auto-merge
 
+# Merges patch/minor Dependabot bumps once Buildkite and every other check are
+# green. Anything it can't merge (major bump, failed build, conflict) gets the
+# needs-review label, whose webhook starts a Cassar Constructions run.
 on:
   status
 
@@ -12,7 +15,7 @@ permissions:
 jobs:
   automerge:
     if: >
-      github.event.state == 'success' &&
+      contains(fromJSON('["success", "failure", "error"]'), github.event.state) &&
       github.event.context == 'buildkite/flourish'
     runs-on: ubuntu-latest
     steps:
@@ -22,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pr_json=$(gh api "repos/${{ github.repository }}/commits/${{ github.event.sha }}/pulls" \
-            --jq '[.[] | select(.state == "open" and .user.login == "dependabot[bot]")] | first')
+            --jq '[.[] | select(.state == "open" and .user.login == "dependabot[bot]" and .head.sha == "${{ github.event.sha }}")] | first')
           if [ -z "$pr_json" ] || [ "$pr_json" = "null" ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -60,10 +63,24 @@ jobs:
           fi
 
       - name: Merge patch/minor bumps once green
+        id: merge
+        # A conflict fails this step; the next one hands the PR over for review
+        continue-on-error: true
         if: >
+          github.event.state == 'success' &&
           steps.pr.outputs.found == 'true' &&
           steps.checks.outputs.state == 'success' &&
           steps.meta.outputs.safe == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh pr merge ${{ steps.pr.outputs.number }} --repo ${{ github.repository }} --merge --delete-branch
+
+      - name: Ask for a review when it can't be merged automatically
+        if: >
+          steps.pr.outputs.found == 'true' &&
+          (steps.meta.outputs.safe == 'false' ||
+          github.event.state != 'success' ||
+          steps.merge.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/${{ github.repository }}/issues/${{ steps.pr.outputs.number }}/labels" -f "labels[]=needs-review"
