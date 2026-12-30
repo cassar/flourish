@@ -1,4 +1,4 @@
-ruby '4.0.10'
+ruby '4.1.0'
 
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
