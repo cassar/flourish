@@ -1,7 +1,9 @@
 name: Runtime bump
 # Keeps the pinned Ruby and Node versions current (Dependabot doesn't cover these).
 # Patch bumps (Ruby X.Y.z, Node X.y.z) are merged automatically, like Dependabot PRs.
-# Series/major bumps (e.g. Ruby 3.4 -> 4.0, Node 22 -> 24) are left open for review.
+# Series/major bumps (e.g. Ruby 3.4 -> 4.0, Node 22 -> 24) are merged by
+# dependabot-auto-merge.yml once their build is green, or handed to a Cassar
+# Constructions run if it fails.
 on:
   schedule:
     # Weekly, early Tuesday morning Sydney time (04:00 AEDT, an hour earlier in winter:
@@ -72,7 +74,7 @@ jobs:
           if [ "$KIND" = patch ]; then
             BODY="Patch release in the current series — merged automatically by the runtime-bump workflow."
           else
-            BODY="New $RUNTIME series — **needs review before merging** (check release notes / deprecations). Not merged automatically."
+            BODY="New $RUNTIME series — merged automatically once its build is green. If the build fails, Cassar Constructions picks it up."
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

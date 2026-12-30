@@ -8,11 +8,12 @@ there is none does it move to the newest stable series. Prints GitHub Actions
 outputs (from, to, kind) to stdout; prints nothing if there's no bump to make,
 or the target isn't installable yet (Docker Hub image / node-build definition).
 
-kind=patch -> safe to auto-merge; kind=major -> needs review.
+kind=patch -> merged straight away; kind=major -> merged once its build is green.
 """
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -25,17 +26,31 @@ NODE_BUILD_DEF = "https://raw.githubusercontent.com/nodenv/node-build/master/sha
 VERSION = r"\d+\.\d+\.\d+"
 
 
+RETRY_DELAYS = [5, 15, 45]
+
+
 def fetch(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return r.read().decode()
+    # The job only runs weekly, so a site being briefly down shouldn't cost a week
+    for delay in [*RETRY_DELAYS, None]:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return r.read().decode()
+        except OSError as e:
+            busy = not isinstance(e, urllib.error.HTTPError) or e.code == 429 or e.code >= 500
+            if delay is None or not busy:
+                raise
+            print(f"{url}: {e}, retrying in {delay}s", file=sys.stderr)
+            time.sleep(delay)
 
 
 def exists(url):
     try:
-        with urllib.request.urlopen(url, timeout=30) as r:
-            return r.status == 200
-    except urllib.error.HTTPError:
-        return False
+        fetch(url)
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
 
 
 def parse(v):
