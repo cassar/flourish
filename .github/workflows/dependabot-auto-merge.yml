@@ -13,6 +13,10 @@ permissions:
   checks: read
   statuses: read
 
+# Buildkite can report the same result twice at once, which started two runs
+concurrency:
+  group: update-pr-${{ github.event.sha }}-${{ github.event.context }}-${{ github.event.state }}
+
 jobs:
   automerge:
     if: >
@@ -69,4 +73,20 @@ jobs:
           steps.merge.outcome == 'failure')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api "repos/${{ github.repository }}/issues/${{ steps.pr.outputs.number }}/labels" -f "labels[]=needs-review"
+          REPO: ${{ github.repository }}
+          PR: ${{ steps.pr.outputs.number }}
+          SHA: ${{ github.event.sha }}
+        # Only adding the label starts a run, so one left over from an earlier
+        # commit has to come off first. Once per commit is enough.
+        run: |
+          labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
+          if grep -qx needs-review <<< "$labels"; then
+            committed=$(gh api "repos/$REPO/commits/$SHA" --jq '.commit.committer.date')
+            labeled=$(gh api --paginate "repos/$REPO/issues/$PR/events" --jq '.[] | select(.event == "labeled" and .label.name == "needs-review") | .created_at' | tail -n 1)
+            if [[ "$labeled" > "$committed" ]]; then
+              echo "Already sent for review since this commit"
+              exit 0
+            fi
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/needs-review"
+          fi
+          gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=needs-review"
