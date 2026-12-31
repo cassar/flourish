@@ -74,6 +74,8 @@ bk build view <build-number> --pipeline flourish    # one build's steps/logs
 bk agent list                                       # is home-1..home-6 online/busy right now
 ```
 
+**Performance** (request, query and job timings) is recorded by Rails Pulse in its own SQLite database. Its dashboard is switched off because anyone can sign up; read it through the API at `/rails_pulse/api/v1`, using the `rails_pulse_api_token` credential in an `X-Rails-Pulse-Token` header.
+
 **Errors** are reported to Cassar Constructions: `config/initializers/cassar_errors.rb` posts every production `Rails.error` report (unhandled request and job errors, plus explicit `Rails.error.report` calls) to the "Flourish Exceptions" inbox at https://cassarconstructions.com/inboxes. The inbox URL is the `cassar_errors_url` credential. Repeats of the same error are grouped into one message with an occurrence count. Recent errors:
 ```bash
 cd ~/GitHub/cassar_constructions && bin/kamal app exec --reuse 'bin/rails runner "Inbox.find_by!(name: %q(Flourish Exceptions)).messages.order(updated_at: :desc).limit(10).each { |m| puts [m.occurrences, m.payload[%q(error_class)], m.payload[%q(message)]].join(%q( | )) }"'

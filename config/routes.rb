@@ -18,5 +18,7 @@ Rails.application.routes.draw do
 
   resource :payid, only: :update
 
+  mount RailsPulse::Engine => '/rails_pulse'
+
   root "home#show"
 end

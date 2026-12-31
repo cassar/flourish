@@ -134,3 +134,5 @@ group :test do
   gem 'selenium-webdriver'
   gem 'webmock'
 end
+
+gem 'rails_pulse'

@@ -23,6 +23,11 @@ development:
     <<: *default
     database: storage/db/development_cable.sqlite3
     migrations_paths: db/cable_migrate
+  rails_pulse:
+    <<: *default
+    database: storage/db/development_rails_pulse.sqlite3
+    migrations_paths: db/rails_pulse_migrate
+    schema_dump: false
 
 test:
   primary:
@@ -40,6 +45,11 @@ test:
     <<: *default
     database: storage/db/test_cable.sqlite3
     migrations_paths: db/cable_migrate
+  rails_pulse:
+    <<: *default
+    database: storage/db/test_rails_pulse.sqlite3
+    migrations_paths: db/rails_pulse_migrate
+    schema_dump: false
 
 production:
   primary:
@@ -57,3 +67,8 @@ production:
     <<: *default
     database: storage/db/production_cable.sqlite3
     migrations_paths: db/cable_migrate
+  rails_pulse:
+    <<: *default
+    database: storage/db/production_rails_pulse.sqlite3
+    migrations_paths: db/rails_pulse_migrate
+    schema_dump: false
