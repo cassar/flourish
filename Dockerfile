@@ -34,7 +34,17 @@ RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz
 RUN corepack enable && yarn set version $YARN_VERSION
 
 COPY Gemfile Gemfile.lock ./
-RUN bundle install && \
+# Start from the gems installed by the last build, so only new or changed ones get
+# compiled. Saved with a rename so an interrupted build can't leave a partial copy.
+RUN --mount=type=cache,id=flourish-gems-${RUBY_VERSION},target=/gem-cache,sharing=locked \
+    mkdir -p "${BUNDLE_PATH}" && \
+    if [ -d /gem-cache/bundle ]; then cp -a /gem-cache/bundle/. "${BUNDLE_PATH}"; fi && \
+    bundle install && \
+    bundle clean --force && \
+    rm -rf /gem-cache/new && \
+    cp -a "${BUNDLE_PATH}" /gem-cache/new && \
+    rm -rf /gem-cache/bundle && \
+    mv /gem-cache/new /gem-cache/bundle && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile -j 1 --gemfile
 

@@ -42,7 +42,17 @@ RUN corepack enable && yarn set version latest
 
 COPY vendor/* ./vendor/
 COPY Gemfile Gemfile.lock ./
-RUN bundle install
+# Start from the gems installed by the last build, so only new or changed ones get
+# compiled. Saved with a rename so an interrupted build can't leave a partial copy.
+RUN --mount=type=cache,id=flourish-ci-gems-${RUBY_VERSION},target=/gem-cache,sharing=locked \
+    mkdir -p "${BUNDLE_PATH}" && \
+    if [ -d /gem-cache/bundle ]; then cp -a /gem-cache/bundle/. "${BUNDLE_PATH}"; fi && \
+    bundle install && \
+    bundle clean --force && \
+    rm -rf /gem-cache/new && \
+    cp -a "${BUNDLE_PATH}" /gem-cache/new && \
+    rm -rf /gem-cache/bundle && \
+    mv /gem-cache/new /gem-cache/bundle
 
 COPY package.json yarn.lock ./
 RUN yarn install --immutable
