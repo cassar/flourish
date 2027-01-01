@@ -49,7 +49,10 @@ RUN --mount=type=cache,id=flourish-gems-${RUBY_VERSION},target=/gem-cache,sharin
     bundle exec bootsnap precompile -j 1 --gemfile
 
 COPY package.json yarn.lock ./
-RUN yarn install --immutable
+# Mount yarn's download cache so a yarn.lock change only fetches the packages
+# that are new or changed, instead of redownloading all of them.
+RUN --mount=type=cache,id=flourish-yarn,target=/usr/local/share/.cache/yarn,sharing=locked \
+    yarn install --immutable
 
 COPY . .
 
